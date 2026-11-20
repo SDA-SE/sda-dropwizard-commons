@@ -15,8 +15,7 @@ on:
   pull_request: {}
   release:
     types:
-      - released
-      - prereleased
+      - published
 
 jobs:
   trivy-license-check:
