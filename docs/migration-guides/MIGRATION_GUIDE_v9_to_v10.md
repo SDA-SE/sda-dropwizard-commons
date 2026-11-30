@@ -13,6 +13,15 @@ Kafka is upgraded to 4.4.0 to fix
 crafted records to exhaust memory in applications using `ListDeserializer`/`ListSerde` with Kafka
 clients 3.9.2.
 
+### SASL/OAUTHBEARER token endpoints
+
+Kafka 3.9.2 allows all OAuth endpoint URLs by default. Starting with Kafka 4.0, the default
+allowlist is empty. If your application uses `SASL/OAUTHBEARER`, explicitly allow its token
+endpoint in the application JVM before upgrading. See the
+[OAUTHBEARER configuration example](../server-kafka.md#oauthbearer).
+
+### Kafka test support and client APIs
+
 Kafka 4.4.0 removes previously deprecated APIs.
 `sda-commons-server-kafka-testing` replaces Salesforce's `kafka-junit5` support with
 `KraftKafkaTestResource`, an embedded KRaft cluster without ZooKeeper.
