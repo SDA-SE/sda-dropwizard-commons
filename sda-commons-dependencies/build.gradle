@@ -119,7 +119,7 @@ dependencies {
     //
     api "at.yawk.lz4:lz4-java:1.14.1"
     //
-    api "org.yaml:snakeyaml:2.3", {
+    api "org.yaml:snakeyaml:2.7", {
       because "conflict between com.github.database-rider:rider-core and com.fasterxml.jackson.dataformat:jackson-dataformat-yaml"
       because "vulnerability CVE-2022-1471 in 1.33 and below"
     }
