@@ -78,6 +78,7 @@ updates:
     interval: "weekly"
   labels:
     - "dependencies"
+  target-branch: main
   commit-message:
     prefix: "chore"
     prefix-development: "chore"
