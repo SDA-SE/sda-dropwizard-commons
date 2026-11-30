@@ -16,9 +16,16 @@ clients 3.9.2.
 ### SASL/OAUTHBEARER token endpoints
 
 Kafka 3.9.2 allows all OAuth endpoint URLs by default. Starting with Kafka 4.0, the default
-allowlist is empty. If your application uses `SASL/OAUTHBEARER`, explicitly allow its token
-endpoint in the application JVM before upgrading. See the
-[OAUTHBEARER configuration example](../server-kafka.md#oauthbearer).
+allowlist is empty. `KafkaBundle` preserves the previous behavior without allowing arbitrary URLs:
+when the allowlist system property is absent, the bundle automatically adds the exact token endpoint
+URLs from its Kafka configuration. This behavior is enabled by default through
+`kafka.autoConfigureOAuthBearerAllowedUrls`. Existing deployments do not require a configuration
+change. Set the option to `false` to require an explicit allowlist.
+
+To keep the allowlist independent from the application configuration, set it explicitly before
+upgrading. Kafka supports the allowlist system property since version 3.9.1, so you can deploy it
+with v9 first and upgrade to v10 afterward. An explicit system property always takes precedence.
+See the [OAUTHBEARER configuration example](../server-kafka.md#oauthbearer).
 
 ### Kafka test support and client APIs
 

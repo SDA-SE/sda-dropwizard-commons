@@ -17,6 +17,8 @@ public class KafkaConfiguration {
 
   private boolean disabled = false;
 
+  private boolean autoConfigureOAuthBearerAllowedUrls = true;
+
   private List<String> brokers = new ArrayList<>();
 
   private Map<String, String> config = new HashMap<>();
@@ -80,6 +82,16 @@ public class KafkaConfiguration {
 
   public KafkaConfiguration setDisabled(boolean disabled) {
     this.disabled = disabled;
+    return this;
+  }
+
+  public boolean isAutoConfigureOAuthBearerAllowedUrls() {
+    return autoConfigureOAuthBearerAllowedUrls;
+  }
+
+  public KafkaConfiguration setAutoConfigureOAuthBearerAllowedUrls(
+      boolean autoConfigureOAuthBearerAllowedUrls) {
+    this.autoConfigureOAuthBearerAllowedUrls = autoConfigureOAuthBearerAllowedUrls;
     return this;
   }
 
