@@ -39,6 +39,11 @@ Other defaults can be added, if needed by the service.
 
 ```yaml
 kafka:
+  # Automatically allow configured OAuth bearer token endpoints when the Kafka system property is
+  # absent. Set to false to require an explicit org.apache.kafka.sasl.oauthbearer.allowed.urls
+  # system property.
+  autoConfigureOAuthBearerAllowedUrls: true
+
   # List of brokers to bootstrap consumer and provider connection.
   brokers: ${KAFKA_BROKERS:-[]}
 
@@ -319,6 +324,10 @@ kafka:
   # For testing without a kafka in integration tests, the bundle api can be disabled. No consumers and providers will be created
   disabled: false
 
+  # Automatically add configured OAuth bearer token endpoints to Kafka's URL allowlist.
+  # Set to false to require an explicit org.apache.kafka.sasl.oauthbearer.allowed.urls system property.
+  autoConfigureOAuthBearerAllowedUrls: true
+
   # Admin client is used for checking and creating topics as well as for Health Checks
   adminConfig:
     # Timeout for request to the kafka admin url used by admin clients
@@ -489,9 +498,21 @@ security configuration before the configuration is applied.
 
 #### OAUTHBEARER
 
-When using Kafka 4.0 or later clients with `SASL/OAUTHBEARER`, add the configured token endpoint
-to the Kafka client's URL allowlist. The allowlist is empty by default. Set it as a Java system
-property when starting the application, not under `kafka.config`:
+Kafka 4.0 and later clients require configured `SASL/OAUTHBEARER` token endpoints in the Kafka
+client's URL allowlist. The allowlist is empty by default.
+
+For compatibility with Kafka 3.9, `KafkaBundle` automatically adds every configured
+`sasl.oauthbearer.token.endpoint.url` to the allowlist when the allowlist system property is absent.
+This includes endpoints in the shared, admin, consumer, and producer Kafka configuration. No
+deployment change is required because `kafka.autoConfigureOAuthBearerAllowedUrls` defaults to
+`true`.
+
+Set `kafka.autoConfigureOAuthBearerAllowedUrls` to `false` to disable the compatibility behavior.
+Kafka then requires an explicit allowlist system property when OAuth token endpoints are used.
+
+Set the allowlist explicitly to keep it independent from the application configuration. An explicit
+system property always takes precedence and `KafkaBundle` does not modify it. Set the property when
+starting the application, not under `kafka.config`:
 
 ```text
 -Dorg.apache.kafka.sasl.oauthbearer.allowed.urls=https://idp.example.com/token
