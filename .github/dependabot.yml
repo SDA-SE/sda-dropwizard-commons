@@ -48,6 +48,7 @@ updates:
     include: scope
   labels:
     - 'dependencies'
+    - 'release-9.x.x'
   ignore:
     # Maintenance branches receive only minor and patch version updates.
     - dependency-name: "*"
@@ -77,6 +78,18 @@ updates:
     interval: "weekly"
   labels:
     - "dependencies"
+  commit-message:
+    prefix: "chore"
+    prefix-development: "chore"
+    include: scope
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: "weekly"
+  labels:
+    - "dependencies"
+    - "release-9.x.x"
+  target-branch: release/9.x.x
   commit-message:
     prefix: "chore"
     prefix-development: "chore"
