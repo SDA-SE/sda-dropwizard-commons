@@ -487,6 +487,20 @@ because `security.saslMechanism` will only accept the values documented above.
 The original Kafka config properties will be used to overwrite the defaults of the SDA Commons Kafka
 security configuration before the configuration is applied.
 
+#### OAUTHBEARER
+
+When using Kafka 4.0 or later clients with `SASL/OAUTHBEARER`, add the configured token endpoint
+to the Kafka client's URL allowlist. The allowlist is empty by default. Set it as a Java system
+property when starting the application, not under `kafka.config`:
+
+```text
+-Dorg.apache.kafka.sasl.oauthbearer.allowed.urls=https://idp.example.com/token
+```
+
+Use the same URL as `sasl.oauthbearer.token.endpoint.url` in the YAML configuration. If the
+application uses multiple token endpoints, list their URLs separated by commas. See
+[Kafka system properties](https://kafka.apache.org/44/configuration/system-properties/#org.apache.kafka.sasl.oauthbearer.allowed.urls).
+
 ??? example "Example configuration for `OAUTHBEARER`"
     ```yaml
     --8<-- "sda-commons-server-kafka/src/test/resources/config/given/kafka-bearer-custom.yaml"
