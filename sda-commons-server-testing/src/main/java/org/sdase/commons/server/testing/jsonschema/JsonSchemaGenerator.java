@@ -41,12 +41,7 @@ public final class JsonSchemaGenerator {
    *
    * @param schemaVersion the jsonschema version to use
    * @return Victools generator configuration
-   * @deprecated Use {@link #defaultGenerator()} instead. We provide this method for now for an
-   *     easier migration process. Please reach out to the maintainers of SDA Commons if you need to
-   *     use this method in the future and can't switch to {@link #defaultGenerator()} directly.
-   *     Otherwise, we will consider setting this method private in version 10.0.0 of the commons.
    */
-  @Deprecated(forRemoval = true)
   public static SchemaGeneratorConfig defaultConfig(SchemaVersion schemaVersion) {
     var jacksonModule =
         new JacksonSchemaModule(
