@@ -1,0 +1,2480 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../MIGRATION_GUIDE_v8_to_v9/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Migrate from v9 to v10 - sda-dropwizard-commons</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#migration-guide-from-v9-to-v10" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="sda-dropwizard-commons" class="md-header__button md-logo" aria-label="sda-dropwizard-commons" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            sda-dropwizard-commons
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Migrate from v9 to v10
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="sda-dropwizard-commons" class="md-nav__button md-logo" aria-label="sda-dropwizard-commons" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    sda-dropwizard-commons
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Modules
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Modules
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bom
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../client-jersey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client Jersey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../client-jersey-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client Jersey Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../client-jersey-wiremock-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Client Jersey Wiremock Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../dependencies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dependencies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../metadata-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metadata Context
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-auth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Auth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-auth-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Auth Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-circuit-breaker/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Circuit Breaker
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-cloud-events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Cloud Events
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-consumer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Consumer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-cors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Cors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-dropwizard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Dropwizard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-error-handling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Error Handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-healthcheck/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Healthcheck
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-healthcheck-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Healthcheck Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-hibernate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Hibernate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-hibernate-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Hibernate Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-hibernate-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Hibernate Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-jackson/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Jackson
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-kafka/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Kafka
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-kafka-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Kafka Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-kafka-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Kafka Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-key-mgmt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Key Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-mongo-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Mongo Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-open-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server OpenApi
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-openapi-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server OpenApi Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-opentelemetry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Open Telemetry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-opentelemetry-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Open Telemetry Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-prometheus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Prometheus
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-s3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server S3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-s3-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server S3 Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-spring-data-mongo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Spring Data Mongo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-testing-jsonschema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Testing JSON Schema
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-testing-asyncapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Testing AsyncAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-trace/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Trace
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-weld/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Weld
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-weld-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Weld Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../server-weld-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Weld Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shared-certificates/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Certificates
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shared-error/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Error
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shared-forms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Forms
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shared-tracing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Tracing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../shared-yaml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Shared Yaml
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../starter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../starter-example/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Starter Example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migration Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Migration Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MIGRATION_GUIDE_v2_to_v3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate from v2 to v3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MIGRATION_GUIDE_v5_to_v6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate from v5 to v6
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../MIGRATION_GUIDE_v8_to_v9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate from v8 to v9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate from v9 to v10
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate from v9 to v10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#deprecated-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deprecated Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kafka-is-upgraded-from-392-to-440" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kafka is upgraded from 3.9.2 to 4.4.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kafka is upgraded from 3.9.2 to 4.4.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sasloauthbearer-token-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SASL/OAUTHBEARER token endpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kafka-test-support-and-client-apis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kafka test support and client APIs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed-kafka-client-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed Kafka client metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#golden-file-yaml-assertions-use-jackson-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Golden-file YAML assertions use Jackson 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asyncapi-generation-uses-jackson-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AsyncAPI generation uses Jackson 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-utilities-distinguish-jackson-2-and-jackson-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON utilities distinguish Jackson 2 and Jackson 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asyncapi-module-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AsyncAPI module removed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deprecated-apis-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deprecated APIs removed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#deprecated-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deprecated Code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kafka-is-upgraded-from-392-to-440" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kafka is upgraded from 3.9.2 to 4.4.0
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Kafka is upgraded from 3.9.2 to 4.4.0">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#sasloauthbearer-token-endpoints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SASL/OAUTHBEARER token endpoints
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kafka-test-support-and-client-apis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kafka test support and client APIs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#removed-kafka-client-metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Removed Kafka client metrics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#golden-file-yaml-assertions-use-jackson-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Golden-file YAML assertions use Jackson 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asyncapi-generation-uses-jackson-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AsyncAPI generation uses Jackson 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-utilities-distinguish-jackson-2-and-jackson-3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON utilities distinguish Jackson 2 and Jackson 3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#asyncapi-module-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AsyncAPI module removed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deprecated-apis-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deprecated APIs removed
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="migration-guide-from-v9-to-v10">Migration Guide from v9 to v10<a class="headerlink" href="#migration-guide-from-v9-to-v10" title="Permanent link">&para;</a></h1>
+<h2 id="deprecated-code">Deprecated Code<a class="headerlink" href="#deprecated-code" title="Permanent link">&para;</a></h2>
+<p>Deprecated code and API methods have been removed.
+Before upgrading, their usage should be replaced with the documented alternatives.</p>
+<h2 id="kafka-is-upgraded-from-392-to-440">Kafka is upgraded from 3.9.2 to 4.4.0<a class="headerlink" href="#kafka-is-upgraded-from-392-to-440" title="Permanent link">&para;</a></h2>
+<p>Kafka is upgraded to 4.4.0 to fix
+<a href="https://kafka.apache.org/community/cve-list/#CVE-2026-111551">CVE-2026-111551</a>, which allows
+crafted records to exhaust memory in applications using <code>ListDeserializer</code>/<code>ListSerde</code> with Kafka
+clients 3.9.2.</p>
+<h3 id="sasloauthbearer-token-endpoints">SASL/OAUTHBEARER token endpoints<a class="headerlink" href="#sasloauthbearer-token-endpoints" title="Permanent link">&para;</a></h3>
+<p>Kafka 3.9.2 allows all OAuth endpoint URLs by default. Starting with Kafka 4.0, the default
+allowlist is empty. <code>KafkaBundle</code> preserves the previous behavior without allowing arbitrary URLs:
+when the allowlist system property is absent, the bundle automatically adds the exact token endpoint
+URLs from its Kafka configuration. This behavior is enabled by default through
+<code>kafka.autoConfigureOAuthBearerAllowedUrls</code>. Existing deployments do not require a configuration
+change. Set the option to <code>false</code> to require an explicit allowlist.</p>
+<p>To keep the allowlist independent from the application configuration, set it explicitly before
+upgrading. Kafka supports the allowlist system property since version 3.9.1, so you can deploy it
+with v9 first and upgrade to v10 afterward. An explicit system property always takes precedence.
+See the <a href="../../server-kafka/#oauthbearer">OAUTHBEARER configuration example</a>.</p>
+<h3 id="kafka-test-support-and-client-apis">Kafka test support and client APIs<a class="headerlink" href="#kafka-test-support-and-client-apis" title="Permanent link">&para;</a></h3>
+<p>Kafka 4.4.0 removes previously deprecated APIs.
+<code>sda-commons-server-kafka-testing</code> replaces Salesforce's <code>kafka-junit5</code> support with
+<code>KraftKafkaTestResource</code>, an embedded KRaft cluster without ZooKeeper.
+This replacement provides fewer test features and requires changes to existing tests.</p>
+<p>For now, the new test resource supports only a single broker.
+Multiple brokers, individual broker control, ZooKeeper access, and listener registration are no
+longer exposed.
+The replacement test utilities also omit several administration and producer configuration helpers.</p>
+<p>Migration actions:</p>
+<ol>
+<li>Replace <code>com.salesforce.kafka.test.junit5.SharedKafkaTestResource</code> with
+   <code>org.sdase.commons.server.kafka.testing.KraftKafkaTestResource</code>.</li>
+<li>Remove <code>.withBrokers(...)</code> for single-broker tests. Tests that require replication, failover,
+   individual broker restarts, or ZooKeeper need another test fixture. Replace address lookups
+   through <code>getKafkaBrokers()</code> with <code>getKafkaConnectString()</code>; use <code>KAFKA.stop()</code> to stop the
+   entire embedded cluster when testing an outage.</li>
+<li>
+<p>Replace explicit <code>KafkaTestUtils</code> types with
+   <code>org.sdase.commons.server.kafka.testing.KraftKafkaTestUtils</code> and adapt helper calls:</p>
+<table>
+<thead>
+<tr>
+<th>Previous usage</th>
+<th>Migration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>produceRecords(Collection)</code></td>
+<td>Pass a <code>List</code>. Both retained <code>produceRecords</code> overloads return <code>void</code>; use a Kafka producer directly when record metadata is needed.</td>
+</tr>
+<tr>
+<td><code>produceRecords(numberOfRecords, topic, partition)</code></td>
+<td>Construct the records explicitly.</td>
+</tr>
+<tr>
+<td>Partition-selective <code>consumeAllRecordsFromTopic(...)</code></td>
+<td>Use a Kafka consumer directly. The retained helpers read all partitions.</td>
+</tr>
+<tr>
+<td><code>getKafkaProducer(..., Properties)</code></td>
+<td>Create and configure the producer directly.</td>
+</tr>
+<tr>
+<td><code>getAdminClient()</code>, <code>describeTopic()</code>, <code>getTopics()</code>, or <code>describeClusterNodes()</code></td>
+<td>Use Kafka's <code>Admin</code> API directly.</td>
+</tr>
+<tr>
+<td><code>waitForBrokerToComeOnLine(...)</code></td>
+<td>Implement the readiness check required by the test fixture.</td>
+</tr>
+</tbody>
+</table>
+<p>The new consumption helper stops once it reaches offsets captured at the start of the call.
+ Await expected results explicitly when records are produced asynchronously.
+4. Replace tests using <code>registerListener(...)</code>, including SSL and SASL listeners, with another
+ security-capable fixture.
+5. Update direct Kafka API calls where applicable:</p>
+<table>
+<thead>
+<tr>
+<th>Removed API</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>consumer.poll(long)</code></td>
+<td><code>consumer.poll(Duration)</code></td>
+</tr>
+<tr>
+<td><code>consumer.committed(TopicPartition)</code> and its timeout overload</td>
+<td>The corresponding <code>committed(Set&lt;TopicPartition&gt;)</code> overload</td>
+</tr>
+<tr>
+<td><code>producer.sendOffsetsToTransaction(offsets, groupId)</code></td>
+<td><code>producer.sendOffsetsToTransaction(offsets, consumer.groupMetadata())</code></td>
+</tr>
+<tr>
+<td><code>MockConsumer.setException(...)</code></td>
+<td><code>MockConsumer.setPollException(...)</code></td>
+</tr>
+<tr>
+<td><code>Admin.alterConfigs(...)</code></td>
+<td><code>Admin.incrementalAlterConfigs(...)</code></td>
+</tr>
+</tbody>
+</table>
+<p>The producer change also applies to SDA's wrapped producers. Review other direct Kafka API
+ usage against the <a href="https://kafka.apache.org/44/getting-started/upgrade/">Kafka upgrade guide</a>.
+6. Review producer configuration: Kafka changes the default <code>linger.ms</code> from <code>0</code> to <code>5</code>.
+ <code>KafkaProperties.forProducer(...)</code> continues to set it to <code>0</code>. Set it explicitly for producers
+ created without this configuration if the previous batching behavior is required.
+ <strong>Ensure production brokers are version 2.1 or later</strong>.
+ Upgrading the client alone does not require migrating an existing compatible broker cluster to
+ KRaft.</p>
+</li>
+</ol>
+<h3 id="removed-kafka-client-metrics">Removed Kafka client metrics<a class="headerlink" href="#removed-kafka-client-metrics" title="Permanent link">&para;</a></h3>
+<p>Kafka 4.0 removed the deprecated metric names below, so they are also unavailable with the
+Kafka 4.4.0 clients used in v10. Replace references in dashboards, alerts, and custom metric
+reporters with the direct replacements:</p>
+<p>For Micrometer's Prometheus export, update the corresponding names as follows:</p>
+<table>
+<thead>
+<tr>
+<th>Removed Prometheus series</th>
+<th>Replacement Prometheus series</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kafka_producer_bufferpool_wait_time_total</code></td>
+<td><code>kafka_producer_bufferpool_wait_time_ns_total</code></td>
+</tr>
+<tr>
+<td><code>kafka_producer_io_waittime_total</code></td>
+<td><code>kafka_producer_io_wait_time_ns_total</code></td>
+</tr>
+<tr>
+<td><code>kafka_producer_iotime_total</code></td>
+<td><code>kafka_producer_io_time_ns_total</code></td>
+</tr>
+<tr>
+<td><code>kafka_consumer_io_waittime_total</code></td>
+<td><code>kafka_consumer_io_wait_time_ns_total</code></td>
+</tr>
+<tr>
+<td><code>kafka_consumer_iotime_total</code></td>
+<td><code>kafka_consumer_io_time_ns_total</code></td>
+</tr>
+</tbody>
+</table>
+<p>See the <a href="https://kafka.apache.org/44/getting-started/upgrade/#upgrade_400_notable">Kafka upgrade guide</a>
+and <a href="https://cwiki.apache.org/confluence/spaces/KAFKA/pages/188744551">KIP-773</a>.</p>
+<h2 id="golden-file-yaml-assertions-use-jackson-3">Golden-file YAML assertions use Jackson 3<a class="headerlink" href="#golden-file-yaml-assertions-use-jackson-3" title="Permanent link">&para;</a></h2>
+<p><code>GoldenFileAssertions.hasYamlContentAndUpdateGolden</code> now uses Jackson 3's <code>YAMLMapper</code>
+instead of Dropwizard's Jackson 2 mapper. It explicitly uses the YAML 1.2 core schema.
+No Dropwizard POJO modules are needed because the assertion compares parsed trees, not Java objects.</p>
+<p>Check golden files for these scalar parsing differences:</p>
+<table>
+<thead>
+<tr>
+<th>YAML input</th>
+<th>Previous behavior</th>
+<th>New behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unquoted <code>yes</code>, <code>no</code>, <code>on</code>, <code>off</code></td>
+<td>Parsed as booleans</td>
+<td>Parsed as strings</td>
+</tr>
+<tr>
+<td><code>value: .nan</code></td>
+<td>Parsing failed with the previous mapper</td>
+<td>Accepted as a special floating-point value</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>true</code> and <code>false</code> for booleans. Quote values intended as strings. For example,
+<code>value: yes</code> no longer compares equal to <code>value: true</code>, but does compare equal to <code>value: "yes"</code>.</p>
+<p>Jackson 3 enables trailing-token checks (<code>FAIL_ON_TRAILING_TOKENS</code>) by default. Both the golden file
+and the expected content must contain a single YAML document. Previously, later documents were
+silently ignored, so the assertion could pass despite differences in those documents. Extra
+documents
+now cause a parsing exception, even when their content matches.</p>
+<p>Split multi-document YAML into separate golden files and assert each document separately.
+The existing update policy is unchanged: local runs write the complete expected text even when
+parsing fails; CI runs never update the golden file. Updating a file alone does not resolve a
+multi-document parsing failure.</p>
+<h2 id="asyncapi-generation-uses-jackson-3">AsyncAPI generation uses Jackson 3<a class="headerlink" href="#asyncapi-generation-uses-jackson-3" title="Permanent link">&para;</a></h2>
+<p>AsyncAPI generation in <code>sda-commons-server-testing</code> now uses Jackson 3 for YAML parsing,
+JSON tree processing, and YAML output.</p>
+<p>Update code that consumes <code>FinalBuilder.generate()</code> or implements a custom <code>JsonSchemaBuilder</code>
+to use <code>tools.jackson.databind.JsonNode</code> instead of <code>com.fasterxml.jackson.databind.JsonNode</code>.
+Custom schema builders must return Jackson 3 nodes, including the nodes in their result maps.
+Jackson 2 and Jackson 3 node types are not interchangeable.</p>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">tools.jackson.databind.JsonNode</span><span class="p">;</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tools.jackson.databind.node.ObjectNode</span><span class="p">;</span>
+</code></pre></div></td></tr></table></div>
+<p><code>generateYaml()</code> still returns a <code>String</code>. Review regenerated AsyncAPI golden files when upgrading.
+Base templates are parsed with Jackson 3's <code>YAMLMapper</code>, so the scalar parsing differences described
+above also apply. Templates must contain a single YAML document; trailing documents are rejected.</p>
+<h2 id="json-utilities-distinguish-jackson-2-and-jackson-3">JSON utilities distinguish Jackson 2 and Jackson 3<a class="headerlink" href="#json-utilities-distinguish-jackson-2-and-jackson-3" title="Permanent link">&para;</a></h2>
+<p>The utilities in <code>org.sdase.commons.server.testing.json</code> now distinguish the Jackson major version
+in their node types:</p>
+<table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Jackson 3 (<code>tools.jackson.databind</code>)</th>
+<th>Jackson 2 (<code>com.fasterxml.jackson.databind</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sort object fields in place</td>
+<td><code>JsonNodeUtil</code></td>
+<td><code>JsonJackson2NodeUtil</code></td>
+</tr>
+<tr>
+<td>Rewrite or merge <code>$ref</code> references</td>
+<td><code>RefUtil</code></td>
+<td><code>RefJackson2Util</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>JsonNodeUtil</code> and <code>RefUtil</code> now accept Jackson 3 nodes. Update their callers and reference-rewriter
+callbacks to use Jackson 3 types, including <code>StringNode</code> instead of Jackson 2's <code>TextNode</code>.</p>
+<p>If you still need Jackson 2 nodes, use <code>JsonJackson2NodeUtil</code> or <code>RefJackson2Util</code> as a temporary
+migration path. Both are deprecated since 10.0.0. They do not convert between Jackson versions.
+Migrate the nodes and their callers to Jackson 3 before switching to <code>JsonNodeUtil</code> or <code>RefUtil</code>.</p>
+<h2 id="asyncapi-module-removed">AsyncAPI module removed<a class="headerlink" href="#asyncapi-module-removed" title="Permanent link">&para;</a></h2>
+<p>AsyncAPI generation, formerly provided by <code>sda-commons-shared-asyncapi</code>, is now integrated in
+<code>sda-commons-server-testing</code>.</p>
+<p>Remove the old test dependency:</p>
+<div class="language-groovy highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">testImplementation</span><span class="w"> </span><span class="s2">"org.sdase.commons:sda-commons-shared-asyncapi"</span>
+</code></pre></div></td></tr></table></div>
+<p>Add the replacement unless it is already present:</p>
+<div class="language-groovy highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">testImplementation</span><span class="w"> </span><span class="s2">"org.sdase.commons:sda-commons-server-testing"</span>
+</code></pre></div></td></tr></table></div>
+<p>For migration imports need to be changed:</p>
+<table>
+<thead>
+<tr>
+<th>Old package (<code>sda-commons-shared-asyncapi</code>)</th>
+<th>New package (<code>sda-commons-server-testing</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>org.sdase.commons.shared.asyncapi.jsonschema.victools</code></td>
+<td><code>org.sdase.commons.server.testing.jsonschema.victools</code></td>
+</tr>
+<tr>
+<td><code>org.sdase.commons.shared.asyncapi.jsonschema</code></td>
+<td><code>org.sdase.commons.server.testing.jsonschema</code></td>
+</tr>
+<tr>
+<td><code>org.sdase.commons.shared.asyncapi.util</code></td>
+<td><code>org.sdase.commons.server.testing.json</code></td>
+</tr>
+<tr>
+<td><code>org.sdase.commons.shared.asyncapi</code></td>
+<td><code>org.sdase.commons.server.testing.asyncapi</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="deprecated-apis-removed">Deprecated APIs removed<a class="headerlink" href="#deprecated-apis-removed" title="Permanent link">&para;</a></h2>
+<p>Version 10 removes APIs that were deprecated in earlier releases. Replace affected usages:</p>
+<table>
+<thead>
+<tr>
+<th>Removed API</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>new LoadedPublicKey(kid, publicKey, keySource, requiredIssuer, sigAlgorithm)</code></td>
+<td>Pass <code>x5t</code> as the second argument to the six-argument constructor. Use <code>null</code> when no fingerprint is available.</td>
+</tr>
+<tr>
+<td><code>PublicKeyLoader.getKeysWithoutId()</code></td>
+<td><code>PublicKeyLoader.getKeysWithoutAnyId()</code></td>
+</tr>
+<tr>
+<td><code>new RetryProcessingErrorMLS(handler, errorHandler, maxRetryCount, retryLimitExceededErrorHandler)</code></td>
+<td>Use the three-argument constructor and configure <code>maxRetries</code> in the listener configuration.</td>
+</tr>
+<tr>
+<td><code>new MapOrFailKeyMapper(mappingModel)</code></td>
+<td><code>new MapOrFailKeyMapper(mappingModel, false, false)</code></td>
+</tr>
+<tr>
+<td><code>PrometheusBundle.builder().build()</code></td>
+<td><code>PrometheusBundle.builder().withDefaultPrometheusConfig().build()</code></td>
+</tr>
+<tr>
+<td><code>S3ClassExtension.getClient()</code></td>
+<td><code>S3ClassExtension.newClient()</code></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../MIGRATION_GUIDE_v8_to_v9/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Migrate from v8 to v9">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Migrate from v8 to v9
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.footer", "content.action.edit"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../search/main.js"></script>
+      
+    
+  </body>
+</html>

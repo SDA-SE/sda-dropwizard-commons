@@ -995,6 +995,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#oauthbearer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OAUTHBEARER
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#per-connection-configuration" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1667,6 +1678,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../server-testing-asyncapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Testing AsyncAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../server-trace/" class="md-nav__link">
         
   
@@ -1759,34 +1798,6 @@
     
   
     Server Weld Testing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../shared-asyncapi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Shared Async API
   
 
     
@@ -2134,6 +2145,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration-guides/MIGRATION_GUIDE_v9_to_v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate from v9 to v10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -2279,6 +2318,17 @@
     <span class="md-ellipsis">
       
         Other SASL mechanisms
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#oauthbearer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        OAUTHBEARER
       
     </span>
   </a>
@@ -2600,7 +2650,17 @@ Other defaults can be added, if needed by the service.</p>
 <span class="normal">29</span>
 <span class="normal">30</span>
 <span class="normal">31</span>
-<span class="normal">32</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">kafka</span><span class="p">:</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">kafka</span><span class="p">:</span>
+<span class="w">  </span><span class="c1"># Automatically allow configured OAuth bearer token endpoints when the Kafka system property is</span>
+<span class="w">  </span><span class="c1"># absent. Set to false to require an explicit org.apache.kafka.sasl.oauthbearer.allowed.urls</span>
+<span class="w">  </span><span class="c1"># system property.</span>
+<span class="w">  </span><span class="nt">autoConfigureOAuthBearerAllowedUrls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+
 <span class="w">  </span><span class="c1"># List of brokers to bootstrap consumer and provider connection.</span>
 <span class="w">  </span><span class="nt">brokers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${KAFKA_BROKERS:-[]}</span>
 
@@ -3132,9 +3192,17 @@ strategy.</p>
 <span class="normal">81</span>
 <span class="normal">82</span>
 <span class="normal">83</span>
-<span class="normal">84</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">kafka</span><span class="p">:</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span>
+<span class="normal">88</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nt">kafka</span><span class="p">:</span>
 <span class="w">  </span><span class="c1"># For testing without a kafka in integration tests, the bundle api can be disabled. No consumers and providers will be created</span>
 <span class="w">  </span><span class="nt">disabled</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+
+<span class="w">  </span><span class="c1"># Automatically add configured OAuth bearer token endpoints to Kafka's URL allowlist.</span>
+<span class="w">  </span><span class="c1"># Set to false to require an explicit org.apache.kafka.sasl.oauthbearer.allowed.urls system property.</span>
+<span class="w">  </span><span class="nt">autoConfigureOAuthBearerAllowedUrls</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
 
 <span class="w">  </span><span class="c1"># Admin client is used for checking and creating topics as well as for Health Checks</span>
 <span class="w">  </span><span class="nt">adminConfig</span><span class="p">:</span>
@@ -3293,6 +3361,24 @@ The SDA Commons specific configuration of <code>security.saslMechanism</code> mu
 because <code>security.saslMechanism</code> will only accept the values documented above.
 The original Kafka config properties will be used to overwrite the defaults of the SDA Commons Kafka
 security configuration before the configuration is applied.</p>
+<h4 id="oauthbearer">OAUTHBEARER<a class="headerlink" href="#oauthbearer" title="Permanent link">&para;</a></h4>
+<p>Kafka 4.0 and later clients require configured <code>SASL/OAUTHBEARER</code> token endpoints in the Kafka
+client's URL allowlist. The allowlist is empty by default.</p>
+<p>For compatibility with Kafka 3.9, <code>KafkaBundle</code> automatically adds every configured
+<code>sasl.oauthbearer.token.endpoint.url</code> to the allowlist when the allowlist system property is absent.
+This includes endpoints in the shared, admin, consumer, and producer Kafka configuration. No
+deployment change is required because <code>kafka.autoConfigureOAuthBearerAllowedUrls</code> defaults to
+<code>true</code>.</p>
+<p>Set <code>kafka.autoConfigureOAuthBearerAllowedUrls</code> to <code>false</code> to disable the compatibility behavior.
+Kafka then requires an explicit allowlist system property when OAuth token endpoints are used.</p>
+<p>Set the allowlist explicitly to keep it independent from the application configuration. An explicit
+system property always takes precedence and <code>KafkaBundle</code> does not modify it. Set the property when
+starting the application, not under <code>kafka.config</code>:</p>
+<div class="language-text highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span></pre></div></td><td class="code"><div><pre><span></span><code>-Dorg.apache.kafka.sasl.oauthbearer.allowed.urls=https://idp.example.com/token
+</code></pre></div></td></tr></table></div>
+<p>Use the same URL as <code>sasl.oauthbearer.token.endpoint.url</code> in the YAML configuration. If the
+application uses multiple token endpoints, list their URLs separated by commas. See
+<a href="https://kafka.apache.org/44/configuration/system-properties/#org.apache.kafka.sasl.oauthbearer.allowed.urls">Kafka system properties</a>.</p>
 <details class="example">
 <summary>Example configuration for <code>OAUTHBEARER</code></summary>
 <div class="language-yaml highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>

@@ -1445,6 +1445,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../server-testing-asyncapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Testing AsyncAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../server-trace/" class="md-nav__link">
         
   
@@ -1537,34 +1565,6 @@
     
   
     Server Weld Testing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../shared-asyncapi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Shared Async API
   
 
     
@@ -1899,6 +1899,34 @@
     
   
     Migrate from v8 to v9
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration-guides/MIGRATION_GUIDE_v9_to_v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate from v9 to v10
   
 
     
@@ -3645,7 +3673,7 @@ the application:</p>
 <span class="w">   </span><span class="nd">@Override</span>
 <span class="w">   </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">initialize</span><span class="p">(</span><span class="n">Bootstrap</span><span class="o">&lt;</span><span class="n">MyConfiguration</span><span class="o">&gt;</span><span class="w"> </span><span class="n">bootstrap</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">      </span><span class="c1">// ...</span>
-<span class="w">      </span><span class="n">bootstrap</span><span class="p">.</span><span class="na">addBundle</span><span class="p">(</span><span class="n">PrometheusBundle</span><span class="p">.</span><span class="na">builder</span><span class="p">().</span><span class="na">build</span><span class="p">());</span>
+<span class="w">      </span><span class="n">bootstrap</span><span class="p">.</span><span class="na">addBundle</span><span class="p">(</span><span class="n">PrometheusBundle</span><span class="p">.</span><span class="na">builder</span><span class="p">().</span><span class="na">withDefaultPrometheusConfig</span><span class="p">().</span><span class="na">build</span><span class="p">());</span>
 <span class="w">      </span><span class="c1">// ...</span>
 <span class="w">   </span><span class="p">}</span>
 

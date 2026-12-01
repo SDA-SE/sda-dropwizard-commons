@@ -1334,6 +1334,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../server-testing-asyncapi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server Testing AsyncAPI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../server-trace/" class="md-nav__link">
         
   
@@ -1426,34 +1454,6 @@
     
   
     Server Weld Testing
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../shared-asyncapi/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Shared Async API
   
 
     
@@ -1801,6 +1801,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migration-guides/MIGRATION_GUIDE_v9_to_v10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrate from v9 to v10
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1875,22 +1903,46 @@
 
 <h1 id="sda-commons-server-kafka-testing">SDA Commons Server Kafka Testing<a class="headerlink" href="#sda-commons-server-kafka-testing" title="Permanent link">&para;</a></h1>
 <p><a href="https://javadoc.io/doc/org.sdase.commons/sda-commons-server-kafka-testing"><img alt="javadoc" src="https://javadoc.io/badge2/org.sdase.commons/sda-commons-server-kafka-testing/javadoc.svg" /></a></p>
-<p>The module <code>sda-commons-server-kafka-testing</code> is the base module to add unit and integration test for Kafka broker usage.</p>
-<p>It includes the dependencies to <a href="../server-testing/">sda-commons-server-testing</a> module.</p>
-<p>The kafka-junit5 library provides means for easily setting up a Kafka broker that can be reconfigured easily by using the following class extension:
+<p>The <code>sda-commons-server-kafka-testing</code> module provides utilities for unit and integration testing of Kafka-based applications.</p>
+<p>It includes the dependencies from the <a href="../server-testing/">sda-commons-server-testing</a> module.</p>
+<p>The <code>KraftKafkaTestResource</code> JUnit 5 extension starts an embedded Kafka cluster using KRaft. Neither ZooKeeper nor Docker is required.</p>
 <div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
-<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@RegisterExtension</span>
-<span class="nd">@Order</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="c1">// Start the broker before the app</span>
-<span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">SharedKafkaTestResource</span><span class="w"> </span><span class="n">KAFKA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SharedKafkaTestResource</span><span class="p">().</span><span class="na">withBrokers</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-</code></pre></div></td></tr></table></div></p>
-<h3 id="test-support-with-random-broker-ports">Test support with random broker ports<a class="headerlink" href="#test-support-with-random-broker-ports" title="Permanent link">&para;</a></h3>
-<p>The usage of random ports allows to execute tests in parallel and reduce the probability of port conflicts, e.g. when local-infra is also started.</p>
-<p>The example above starts two Kafka brokers within a cluster. To test your application, you have to configure these servers as
-bootstrap servers. This is normally done via the configuration YAML file within the property <code>kafka -&gt; brokers</code>.</p>
-<p>You can override these properties programmatically using config overrides when creating your
-<code>DropwizardAppExtension</code>:</p>
-<p>Example:</p>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@RegisterExtension</span>
+<span class="nd">@Order</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="c1">// Start Kafka before the application</span>
+<span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">KraftKafkaTestResource</span><span class="w"> </span><span class="n">KAFKA</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">KraftKafkaTestResource</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<h2 id="test-support-with-random-broker-ports">Test support with random broker ports<a class="headerlink" href="#test-support-with-random-broker-ports" title="Permanent link">&para;</a></h2>
+<p>The embedded brokers use random ports to avoid conflicts with other services.</p>
+<p>Configure the application to use the embedded cluster by overriding <code>kafka.brokers</code> in the <code>DropwizardAppExtension</code>:</p>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
+<span class="normal"> 2</span>
+<span class="normal"> 3</span>
+<span class="normal"> 4</span>
+<span class="normal"> 5</span>
+<span class="normal"> 6</span>
+<span class="normal"> 7</span>
+<span class="normal"> 8</span>
+<span class="normal"> 9</span>
+<span class="normal">10</span>
+<span class="normal">11</span>
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@RegisterExtension</span>
+<span class="nd">@Order</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">KraftKafkaTestResource</span><span class="w"> </span><span class="n">KAFKA</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">KraftKafkaTestResource</span><span class="p">();</span>
+
+<span class="nd">@RegisterExtension</span>
+<span class="nd">@Order</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">DropwizardAppExtension</span><span class="o">&lt;</span><span class="n">KafkaTestConfiguration</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DW</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">DropwizardAppExtension</span><span class="o">&lt;&gt;</span><span class="p">(</span>
+<span class="w">        </span><span class="n">KafkaTestApplication</span><span class="p">.</span><span class="na">class</span><span class="p">,</span>
+<span class="w">        </span><span class="n">resourceFilePath</span><span class="p">(</span><span class="s">"test-config.yaml"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">config</span><span class="p">(</span><span class="s">"kafka.brokers"</span><span class="p">,</span><span class="w"> </span><span class="n">KAFKA</span><span class="p">::</span><span class="n">getKafkaConnectString</span><span class="p">));</span>
+</code></pre></div></td></tr></table></div>
+<h2 id="create-topics">Create topics<a class="headerlink" href="#create-topics" title="Permanent link">&para;</a></h2>
+<p>Use <code>CreateKafkaTopicsClassExtension</code> to create topics before starting the application.</p>
 <div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
 <span class="normal"> 2</span>
 <span class="normal"> 3</span>
@@ -1907,66 +1959,23 @@ bootstrap servers. This is normally done via the configuration YAML file within 
 <span class="normal">14</span>
 <span class="normal">15</span>
 <span class="normal">16</span>
-<span class="normal">17</span>
-<span class="normal">18</span>
-<span class="normal">19</span>
-<span class="normal">20</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">com.salesforce.kafka.test.junit5.SharedKafkaTestResource</span><span class="p">;</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">io.dropwizard.testing.junit5.DropwizardAppExtension</span><span class="p">;</span>
-<span class="c1">// ...</span>
+<span class="normal">17</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@RegisterExtension</span>
+<span class="nd">@Order</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">KraftKafkaTestResource</span><span class="w"> </span><span class="n">KAFKA</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">KraftKafkaTestResource</span><span class="p">();</span>
 
-<span class="kd">class</span> <span class="nc">KafkaJUnit5IT</span><span class="w"> </span><span class="p">{</span>
+<span class="nd">@RegisterExtension</span>
+<span class="nd">@Order</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">CreateKafkaTopicsClassExtension</span><span class="w"> </span><span class="n">TOPICS</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">CreateKafkaTopicsClassExtension</span><span class="p">(</span><span class="n">KAFKA</span><span class="p">,</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">asList</span><span class="p">(</span><span class="s">"foo"</span><span class="p">,</span><span class="w"> </span><span class="s">"bar"</span><span class="p">));</span>
 
-<span class="w">  </span><span class="nd">@RegisterExtension</span>
-<span class="w">  </span><span class="nd">@Order</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="c1">// Start the broker before the app</span>
-<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">SharedKafkaTestResource</span><span class="w"> </span><span class="n">KAFKA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SharedKafkaTestResource</span><span class="p">().</span><span class="na">withBrokers</span><span class="p">(</span><span class="mi">2</span><span class="p">);</span>
-
-<span class="w">  </span><span class="nd">@RegisterExtension</span>
-<span class="w">  </span><span class="nd">@Order</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">DropwizardAppExtension</span><span class="o">&lt;</span><span class="n">KafkaTestConfiguration</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DW</span><span class="w"> </span><span class="o">=</span>
-<span class="w">      </span><span class="k">new</span><span class="w"> </span><span class="n">DropwizardAppExtension</span><span class="o">&lt;&gt;</span><span class="p">(</span>
-<span class="w">          </span><span class="n">KafkaTestApplication</span><span class="p">.</span><span class="na">class</span><span class="p">,</span>
-<span class="w">          </span><span class="n">resourceFilePath</span><span class="p">(</span><span class="s">"test-config.yaml"</span><span class="p">),</span>
-<span class="w">          </span><span class="n">config</span><span class="p">(</span><span class="s">"kafka.brokers"</span><span class="p">,</span><span class="w"> </span><span class="n">KAFKA</span><span class="p">::</span><span class="n">getKafkaConnectString</span><span class="p">)</span><span class="w"> </span><span class="c1">// Override the Kafka brokers</span>
-<span class="w">      </span><span class="p">);</span>
-
-<span class="p">}</span>
-</code></pre></div></td></tr></table></div>
-<h2 id="create-topics">Create topics<a class="headerlink" href="#create-topics" title="Permanent link">&para;</a></h2>
-<p>When setting up your test class you might have problems if producers or consumers want to register
-with a topic that does not exist. Do ease the creation of topics you can use the following
-Junit 5 extension. Make sure that this class extension is executed <strong>after</strong> the Kafka server was
-started but <strong>before</strong> your application starts up. Example:</p>
-<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 1</span>
-<span class="normal"> 2</span>
-<span class="normal"> 3</span>
-<span class="normal"> 4</span>
-<span class="normal"> 5</span>
-<span class="normal"> 6</span>
-<span class="normal"> 7</span>
-<span class="normal"> 8</span>
-<span class="normal"> 9</span>
-<span class="normal">10</span>
-<span class="normal">11</span>
-<span class="normal">12</span>
-<span class="normal">13</span>
-<span class="normal">14</span>
-<span class="normal">15</span>
-<span class="normal">16</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="w">  </span><span class="nd">@RegisterExtension</span>
-<span class="w">  </span><span class="nd">@Order</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">SharedKafkaTestResource</span><span class="w"> </span><span class="n">KAFKA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SharedKafkaTestResource</span><span class="p">();</span>
-
-<span class="w">  </span><span class="nd">@RegisterExtension</span>
-<span class="w">  </span><span class="nd">@Order</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">CreateKafkaTopicsClassExtension</span><span class="w"> </span><span class="n">TOPICS</span><span class="w"> </span><span class="o">=</span>
-<span class="w">      </span><span class="k">new</span><span class="w"> </span><span class="n">CreateKafkaTopicsClassExtension</span><span class="p">(</span><span class="n">KAFKA</span><span class="p">,</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">asList</span><span class="p">(</span><span class="s">"foo"</span><span class="p">,</span><span class="w"> </span><span class="s">"bar"</span><span class="p">));</span>
-
-<span class="w">  </span><span class="nd">@RegisterExtension</span>
-<span class="w">  </span><span class="nd">@Order</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="w">  </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">DropwizardAppExtension</span><span class="o">&lt;</span><span class="n">KafkaExampleConfiguration</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DW</span><span class="w"> </span><span class="o">=</span>
-<span class="w">      </span><span class="k">new</span><span class="w"> </span><span class="n">DropwizardAppExtension</span><span class="o">&lt;&gt;</span><span class="p">(</span>
-<span class="w">          </span><span class="n">KafkaExampleProducerApplication</span><span class="p">.</span><span class="na">class</span><span class="p">,</span>
-<span class="w">          </span><span class="n">resourceFilePath</span><span class="p">(</span><span class="s">"test-config-producer.yml"</span><span class="p">),</span>
-<span class="w">          </span><span class="n">config</span><span class="p">(</span><span class="s">"kafka.brokers"</span><span class="p">,</span><span class="w"> </span><span class="n">KAFKA</span><span class="p">::</span><span class="n">getKafkaConnectString</span><span class="p">));</span>
+<span class="nd">@RegisterExtension</span>
+<span class="nd">@Order</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">DropwizardAppExtension</span><span class="o">&lt;</span><span class="n">KafkaExampleConfiguration</span><span class="o">&gt;</span><span class="w"> </span><span class="n">DW</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="n">DropwizardAppExtension</span><span class="o">&lt;&gt;</span><span class="p">(</span>
+<span class="w">        </span><span class="n">KafkaExampleProducerApplication</span><span class="p">.</span><span class="na">class</span><span class="p">,</span>
+<span class="w">        </span><span class="n">resourceFilePath</span><span class="p">(</span><span class="s">"test-config-producer.yml"</span><span class="p">),</span>
+<span class="w">        </span><span class="n">config</span><span class="p">(</span><span class="s">"kafka.brokers"</span><span class="p">,</span><span class="w"> </span><span class="n">KAFKA</span><span class="p">::</span><span class="n">getKafkaConnectString</span><span class="p">));</span>
 </code></pre></div></td></tr></table></div>
 
 
