@@ -44,7 +44,6 @@ updates:
     prefix-development: chore
     include: scope
   labels:
-    - 'dependencies'
     - 'release-9.x.x'
   ignore:
     # Maintenance branches receive only minor and patch version updates.
@@ -85,7 +84,6 @@ updates:
   schedule:
     interval: "weekly"
   labels:
-    - "dependencies"
     - "release-9.x.x"
   target-branch: release/9.x.x
   commit-message:
