@@ -674,6 +674,59 @@ handler should throw `ProcessingErrorRetryException` which is then delegated to 
 stopped or retried (handleError returns `false`). In case of retry the consumer set the offset on the failing record and interrupt the processing of further
 records. The next poll will retry the records on this partition starting with the failing record.
 
+### Optional message processing log
+
+`KafkaMessageLoggingHandler` decorates a `MessageHandler` to provide a consistent INFO log for
+each processing attempt. This is opt-in: existing listeners are not changed. The decorator can be
+used with any listener strategy that accepts a message handler, without changing its retry or
+commit configuration. It provides the same operational context across consumers without requiring
+each business handler to implement its own logging.
+
+For a structured-mode CloudEvent whose Java value can be serialized as JSON, use the application's
+configured Jackson `ObjectMapper`:
+
+```java
+MessageHandler<String, MyEvent> loggingHandler =
+    KafkaMessageLoggingHandler.forCloudEvents("myListener", businessHandler, objectMapper);
+var strategy = new SyncCommitMLS<>(loggingHandler, errorHandler);
+```
+
+Alternatively, supply an extractor for another representation or message format:
+
+```java
+var loggingHandler = new KafkaMessageLoggingHandler<>(
+    "myListener", businessHandler,
+    command -> KafkaMessageLogMetadata.of(Map.of("commandId", command.getId().toString())));
+```
+
+The extractor returns a `KafkaMessageLogMetadata` with fields safe to log; return
+`KafkaMessageLogMetadata.empty()` if no extra fields apply. Field names must be nonblank, values
+non-null, and names must not overlap the Kafka or outcome fields listed below. Metadata that
+overlaps them is discarded as a whole.
+The CloudEvents extractor reads `id`, `source`, and `type` as `cloudEventId`, `cloudEventSource`,
+and `cloudEventType` (empty strings if missing), plus `cloudEventSubject` when `subject` is present.
+It reads the structured JSON value, not Kafka headers.
+
+During the synchronous handler call, the MDC contains `topicName`, `listenerName`, `kafkaMessageKey`,
+`partition`, `offset`, and the extracted fields. These fields are available to the handler's own
+logs even when the decorator's INFO log is disabled. Extraction therefore runs for every non-null
+value: for large values prefer a side-effect-free extractor that reads identifiers directly.
+Configure the logging backend to include MDC for separately searchable fields.
+The INFO summary includes the same fields plus `successType` and `errorType` in its text and MDC.
+The decorator restores the MDC fields it changed on return or failure. With INFO enabled, each handler invocation produces
+a separate entry, including retries. `OK` means the handler returned and the value was non-null; a null value
+is reported as `ERROR` with `errorType=MissingMessageValue` even when the handler returns normally.
+A runtime exception from the handler is logged by class name and rethrown to the listener
+strategy; no exception message or payload is logged. Java `Error`s are propagated without an
+attempt log. Runtime failures while extracting metadata or preparing the processing log produce a
+warning identifying the failed step, partition, offset, and failure type, without exception text.
+If extraction fails, the handler still receives the Kafka context without custom fields.
+Java `Error`s from logging or metadata extraction are propagated and can interrupt processing.
+
+Kafka keys and extracted fields (including CloudEvent subjects) may contain sensitive data. Review their contents and
+your log retention and access policies before enabling this decorator. INFO logging for every
+attempt, including retries, may also increase log volume.
+
 ## Create preconfigured consumers and producers
 To give the user more flexibility the bundle allows to create consumers and producers either by name of a valid configuration from the config YAML or
 by specifying a configuration in code. The user takes over the full responsibility and have to ensure that the consumer is closed when no
