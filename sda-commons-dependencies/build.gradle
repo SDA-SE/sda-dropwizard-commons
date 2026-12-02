@@ -25,13 +25,11 @@ ext {
   //
   jackson3Version = '3.3.0'
   //
-  jsonUnitVersion = '6.4.0'
+  jsonUnitVersion = '6.4.1'
   //
   scalaVersion = '2.13.18' // align transitive dependency from various modules, keep up to date
   //
-  kafkaVersion = '3.9.2'
-  //
-  kafkaJunitVersion = '3.2.5' // Matching version: https://github.com/salesforce/kafka-junit/tree/master/kafka-junit5
+  kafkaVersion = '4.4.0'
   //
   dbRiderVersion = '1.44.0'
   //
@@ -51,7 +49,7 @@ ext {
   //
   bouncyCastleVersion = '1.87'
   //
-  victoolsVersion = '4.38.0'
+  victoolsVersion = '5.0.0'
   //
   flywayVersion = '13.13.0'
   //
@@ -89,7 +87,7 @@ dependencies {
     exclude group: 'org.apache.httpcomponents.client5', module: 'httpclient5'
     exclude group: 'org.apache.httpcomponents.client5', module: 'httpclient5-fluent'
   }
-  api enforcedPlatform("software.amazon.awssdk:bom:2.59.5")
+  api enforcedPlatform("software.amazon.awssdk:bom:2.59.13")
   //
   api enforcedPlatform("jakarta.platform:jakarta.jakartaee-bom:11.0.0")
   api enforcedPlatform("io.opentelemetry:opentelemetry-bom:$openTelemetryVersion")
@@ -115,11 +113,11 @@ dependencies {
     api "org.apache.httpcomponents.core5:httpcore5-h2:${apacheHttpCore5Version}"
     api "org.apache.httpcomponents.client5:httpclient5:${apacheHttpClient5Version}"
     api "org.apache.httpcomponents.client5:httpclient5-fluent:${apacheHttpClient5Version}"
-    api "io.github.classgraph:classgraph:4.8.197"
+    api "io.github.classgraph:classgraph:4.8.200"
     //
-    api "at.yawk.lz4:lz4-java:1.14.0"
+    api "at.yawk.lz4:lz4-java:1.15.0"
     //
-    api "org.yaml:snakeyaml:2.3", {
+    api "org.yaml:snakeyaml:2.7", {
       because "conflict between com.github.database-rider:rider-core and com.fasterxml.jackson.dataformat:jackson-dataformat-yaml"
       because "vulnerability CVE-2022-1471 in 1.33 and below"
     }
@@ -131,7 +129,7 @@ dependencies {
       because 'conflict between json-path 2.7.0 (2.4.7) and wiremock-jre8 (2.4.7 via json-path and 2.4.8 directly)'
     }
 
-    // sda-commons-shared-asyncapi
+    // asyncapi in sda-commons-server-testing
     api "io.swagger.core.v3:swagger-models-jakarta:${swaggerCoreV3Version}"
 
     // sda-commons-server-auth
@@ -145,7 +143,7 @@ dependencies {
     api "org.objenesis:objenesis:3.6"
 
     // sda-commons-server-hibernate
-    api "org.postgresql:postgresql:42.7.14"
+    api "org.postgresql:postgresql:42.7.15"
     api "org.flywaydb:flyway-core:${flywayVersion}"
     api "org.flywaydb:flyway-database-postgresql:${flywayVersion}"
     // conflict between Flyway and tuprolog via DB Rider
@@ -228,20 +226,10 @@ dependencies {
     api "io.opentelemetry.instrumentation:opentelemetry-instrumentation-api-incubator:${openTelemetryAlpha2Version}"
 
     // Kafka
-    api "org.apache.kafka:kafka_2.13:$kafkaVersion"
     api "org.apache.kafka:kafka-clients:$kafkaVersion"
-    api "org.apache.zookeeper:zookeeper:3.9.7"
-    api "com.salesforce.kafka.test:kafka-junit5:$kafkaJunitVersion"
-    api "org.apache.curator:curator-test:5.9.0", {
-      because '''\
-          Upgrade because kafka-junit still uses curator 2.12.0.
-          The older version does not work when executing tests parallel because it starts the
-          Zookeeper Admin Server on a fixed port. More recent versions do not start the admin server
-          anymore.
-        '''
-    }
+    api "org.apache.kafka:kafka-test-common-runtime:$kafkaVersion"
     api "org.xerial.snappy:snappy-java:1.1.10.12", {
-      because "conflict between org.apache.kafka:kafka-clients and org.apache.curator:curator-test upgrade"
+      because "keep Kafka compression support on a managed version"
     }
 
     // Scala: Version conflicts between Jackson and Kafka
@@ -258,5 +246,28 @@ dependencies {
     api 'org.bitbucket.b_c:jose4j:0.9.7'
     //
     api 'com.github.jknack:handlebars:4.5.8' //CVE-2026-55760 (check if still needed by next wiremock update)
+  }
+}
+
+// manage version of the test-fixtures classifier of apache kafka-clients for kafka-testing
+plugins.withId('maven-publish') {
+  publishing.publications.withType(MavenPublication).configureEach {
+    pom.withXml {
+      def root = asNode()
+      def management = root.dependencyManagement
+          ? root.dependencyManagement[0]
+          : root.appendNode('dependencyManagement')
+
+      def dependencies = management.dependencies
+          ? management.dependencies[0]
+          : management.appendNode('dependencies')
+
+      def dependency = dependencies.appendNode('dependency')
+      dependency.appendNode('groupId', 'org.apache.kafka')
+      dependency.appendNode('artifactId', 'kafka-clients')
+      dependency.appendNode('version', kafkaVersion)
+      dependency.appendNode('type', 'jar')
+      dependency.appendNode('classifier', 'test-fixtures')
+    }
   }
 }

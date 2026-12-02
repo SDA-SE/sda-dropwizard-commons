@@ -89,6 +89,7 @@ public class KafkaBundle<C extends Configuration> implements ConfiguredBundle<C>
   public void run(C configuration, Environment environment) {
     kafkaConfiguration = configurationProvider.apply(configuration);
     if (!kafkaConfiguration.isDisabled()) {
+      OAuthBearerAllowedUrlsConfigurer.configure(kafkaConfiguration);
       if (healthCheckDisabled) {
         kafkaHealthCheck = new ExternalKafkaHealthCheck(kafkaConfiguration);
         environment
