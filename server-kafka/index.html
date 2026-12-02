@@ -1171,6 +1171,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#optional-message-processing-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional message processing log
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2501,6 +2512,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#optional-message-processing-log" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional message processing log
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -3657,6 +3679,52 @@ that messages are redelivered after re-balance activities.</p>
 handler should throw <code>ProcessingErrorRetryException</code> which is then delegated to the <code>ErrorHandler</code> where finally can be decided if the processing should be
 stopped or retried (handleError returns <code>false</code>). In case of retry the consumer set the offset on the failing record and interrupt the processing of further
 records. The next poll will retry the records on this partition starting with the failing record.</p>
+<h3 id="optional-message-processing-log">Optional message processing log<a class="headerlink" href="#optional-message-processing-log" title="Permanent link">&para;</a></h3>
+<p><code>KafkaMessageLoggingHandler</code> decorates a <code>MessageHandler</code> to provide a consistent INFO log for
+each processing attempt. This is opt-in: existing listeners are not changed. The decorator can be
+used with any listener strategy that accepts a message handler, without changing its retry or
+commit configuration. It provides the same operational context across consumers without requiring
+each business handler to implement its own logging.</p>
+<p>For a structured-mode CloudEvent whose Java value can be serialized as JSON, use the application's
+configured Jackson <code>ObjectMapper</code>:</p>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">MessageHandler</span><span class="o">&lt;</span><span class="n">String</span><span class="p">,</span><span class="w"> </span><span class="n">MyEvent</span><span class="o">&gt;</span><span class="w"> </span><span class="n">loggingHandler</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">KafkaMessageLoggingHandler</span><span class="p">.</span><span class="na">forCloudEvents</span><span class="p">(</span><span class="s">"myListener"</span><span class="p">,</span><span class="w"> </span><span class="n">businessHandler</span><span class="p">,</span><span class="w"> </span><span class="n">objectMapper</span><span class="p">);</span>
+<span class="kd">var</span><span class="w"> </span><span class="n">strategy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">SyncCommitMLS</span><span class="o">&lt;&gt;</span><span class="p">(</span><span class="n">loggingHandler</span><span class="p">,</span><span class="w"> </span><span class="n">errorHandler</span><span class="p">);</span>
+</code></pre></div></td></tr></table></div>
+<p>Alternatively, supply an extractor for another representation or message format:</p>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="kd">var</span><span class="w"> </span><span class="n">loggingHandler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">KafkaMessageLoggingHandler</span><span class="o">&lt;&gt;</span><span class="p">(</span>
+<span class="w">    </span><span class="s">"myListener"</span><span class="p">,</span><span class="w"> </span><span class="n">businessHandler</span><span class="p">,</span>
+<span class="w">    </span><span class="n">command</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">KafkaMessageLogMetadata</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="n">Map</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"commandId"</span><span class="p">,</span><span class="w"> </span><span class="n">command</span><span class="p">.</span><span class="na">getId</span><span class="p">().</span><span class="na">toString</span><span class="p">())));</span>
+</code></pre></div></td></tr></table></div>
+<p>The extractor returns a <code>KafkaMessageLogMetadata</code> with fields safe to log; return
+<code>KafkaMessageLogMetadata.empty()</code> if no extra fields apply. Field names must be nonblank, values
+non-null, and names must not overlap the Kafka or outcome fields listed below. Metadata that
+overlaps them is discarded as a whole.
+The CloudEvents extractor reads <code>id</code>, <code>source</code>, and <code>type</code> as <code>cloudEventId</code>, <code>cloudEventSource</code>,
+and <code>cloudEventType</code> (empty strings if missing), plus <code>cloudEventSubject</code> when <code>subject</code> is present.
+It reads the structured JSON value, not Kafka headers.</p>
+<p>During the synchronous handler call, the MDC contains <code>topicName</code>, <code>listenerName</code>, <code>kafkaMessageKey</code>,
+<code>partition</code>, <code>offset</code>, and the extracted fields. These fields are available to the handler's own
+logs even when the decorator's INFO log is disabled. Extraction therefore runs for every non-null
+value: for large values prefer a side-effect-free extractor that reads identifiers directly.
+Configure the logging backend to include MDC for separately searchable fields.
+The INFO summary includes the same fields plus <code>successType</code> and <code>errorType</code> in its text and MDC.
+The decorator restores the MDC fields it changed on return or failure. With INFO enabled, each handler invocation produces
+a separate entry, including retries. <code>OK</code> means the handler returned and the value was non-null; a null value
+is reported as <code>ERROR</code> with <code>errorType=MissingMessageValue</code> even when the handler returns normally.
+A runtime exception from the handler is logged by class name and rethrown to the listener
+strategy; no exception message or payload is logged. Java <code>Error</code>s are propagated without an
+attempt log. Runtime failures while extracting metadata or preparing the processing log produce a
+warning identifying the failed step, partition, offset, and failure type, without exception text.
+If extraction fails, the handler still receives the Kafka context without custom fields.
+Java <code>Error</code>s from logging or metadata extraction are propagated and can interrupt processing.</p>
+<p>Kafka keys and extracted fields (including CloudEvent subjects) may contain sensitive data. Review their contents and
+your log retention and access policies before enabling this decorator. INFO logging for every
+attempt, including retries, may also increase log volume.</p>
 <h2 id="create-preconfigured-consumers-and-producers">Create preconfigured consumers and producers<a class="headerlink" href="#create-preconfigured-consumers-and-producers" title="Permanent link">&para;</a></h2>
 <p>To give the user more flexibility the bundle allows to create consumers and producers either by name of a valid configuration from the config YAML or
 by specifying a configuration in code. The user takes over the full responsibility and have to ensure that the consumer is closed when no
