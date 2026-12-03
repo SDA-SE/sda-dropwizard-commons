@@ -8,7 +8,7 @@ import org.apache.kafka.common.serialization.Serializer;
 
 public class KafkaJsonSerializer<T> implements Serializer<T> {
 
-  private ObjectMapper objectMapper;
+  private final ObjectMapper objectMapper;
 
   public KafkaJsonSerializer(ObjectMapper objectMapper) {
     this.objectMapper = objectMapper;

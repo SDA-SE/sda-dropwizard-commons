@@ -267,8 +267,8 @@ public class MessageListenerRegistration<K, V> {
   private static class PreselectedKeyTypeValueDeserializerBuilder<K>
       implements ValueDeserializerForDefinedKeyTypeBuilder<K> {
 
-    private InitialBuilder initialBuilder;
-    private Deserializer<K> keyDeserializer;
+    private final InitialBuilder initialBuilder;
+    private final Deserializer<K> keyDeserializer;
 
     private PreselectedKeyTypeValueDeserializerBuilder(
         InitialBuilder initialBuilder, Deserializer<K> keyDeserializer) {
@@ -292,8 +292,8 @@ public class MessageListenerRegistration<K, V> {
   private static class PreselectedValueTypeListenerStrategyBuilder<V>
       implements ListenerStrategyForDefinedValueTypeBuilder<V> {
 
-    private InitialBuilder initialBuilder;
-    private Deserializer<V> valueDeserializer;
+    private final InitialBuilder initialBuilder;
+    private final Deserializer<V> valueDeserializer;
 
     private PreselectedValueTypeListenerStrategyBuilder(
         InitialBuilder initialBuilder, Deserializer<V> valueDeserializer) {
@@ -310,9 +310,9 @@ public class MessageListenerRegistration<K, V> {
   private static class PreselectedTypesListenerStrategyBuilder<K, V>
       implements ListenerStrategyBuilder<K, V> {
 
-    private InitialBuilder initialBuilder;
-    private Deserializer<K> keyDeserializer;
-    private Deserializer<V> valueDeserializer;
+    private final InitialBuilder initialBuilder;
+    private final Deserializer<K> keyDeserializer;
+    private final Deserializer<V> valueDeserializer;
 
     private PreselectedTypesListenerStrategyBuilder(
         InitialBuilder initialBuilder,
@@ -331,10 +331,10 @@ public class MessageListenerRegistration<K, V> {
 
   public static class FinalBuilder<K, V> {
 
-    private InitialBuilder initialBuilder;
-    private Deserializer<K> keyDeserializer;
-    private Deserializer<V> valueDeserializer;
-    private MessageListenerStrategy<K, V> messageListenerStrategy;
+    private final InitialBuilder initialBuilder;
+    private final Deserializer<K> keyDeserializer;
+    private final Deserializer<V> valueDeserializer;
+    private final MessageListenerStrategy<K, V> messageListenerStrategy;
 
     private FinalBuilder(
         InitialBuilder initialBuilder,
