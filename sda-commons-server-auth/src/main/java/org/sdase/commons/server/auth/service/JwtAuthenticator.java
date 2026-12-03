@@ -16,8 +16,8 @@ import org.slf4j.LoggerFactory;
 public class JwtAuthenticator implements Authenticator<Optional<String>, JwtPrincipal> {
   private static final Logger LOGGER = LoggerFactory.getLogger(JwtAuthenticator.class);
 
-  private TokenAuthorizer tokenAuthorizer;
-  private boolean disabled;
+  private final TokenAuthorizer tokenAuthorizer;
+  private final boolean disabled;
 
   public JwtAuthenticator(TokenAuthorizer tokenAuthorizer, boolean disabled) {
     this.tokenAuthorizer = tokenAuthorizer;

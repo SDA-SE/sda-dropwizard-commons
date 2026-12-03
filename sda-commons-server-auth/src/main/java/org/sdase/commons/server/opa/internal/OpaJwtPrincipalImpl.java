@@ -17,11 +17,11 @@ import org.sdase.commons.server.opa.OpaJwtPrincipal;
  */
 public class OpaJwtPrincipalImpl implements OpaJwtPrincipal {
 
-  private String name;
-  private String jwt;
-  private Map<String, Claim> claims;
-  private JsonNode constraints;
-  private ObjectMapper om;
+  private final String name;
+  private final String jwt;
+  private final Map<String, Claim> claims;
+  private final JsonNode constraints;
+  private final ObjectMapper om;
 
   public OpaJwtPrincipalImpl(
       String name, String jwt, Map<String, Claim> claims, JsonNode constraints, ObjectMapper om) {

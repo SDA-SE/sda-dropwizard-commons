@@ -25,9 +25,9 @@ public class AuthService implements TokenAuthorizer {
 
   private static final Logger LOG = LoggerFactory.getLogger(AuthService.class);
 
-  private PublicKeyLoader publicKeyLoader;
+  private final PublicKeyLoader publicKeyLoader;
 
-  private long leeway;
+  private final long leeway;
 
   public AuthService(PublicKeyLoader publicKeyLoader, long leeway) {
     Validate.notNull(publicKeyLoader);

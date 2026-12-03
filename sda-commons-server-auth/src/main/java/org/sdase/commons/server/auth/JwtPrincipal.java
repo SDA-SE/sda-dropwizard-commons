@@ -10,11 +10,11 @@ public class JwtPrincipal implements Principal {
 
   private static final String DEFAULT_NAME = JwtPrincipal.class.getSimpleName();
 
-  private String name;
+  private final String name;
 
-  private String jwt;
+  private final String jwt;
 
-  private Map<String, Claim> claims;
+  private final Map<String, Claim> claims;
 
   private JwtPrincipal(String name, String jwt, Map<String, Claim> claims) {
     this.name = name;
