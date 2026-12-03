@@ -28,7 +28,7 @@ public class DbMigrationService {
 
   private static final Logger LOG = LoggerFactory.getLogger(DbMigrationService.class);
 
-  private DataSourceFactory database;
+  private final DataSourceFactory database;
 
   public DbMigrationService(DataSourceFactory database) {
     this.database = database;

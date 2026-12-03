@@ -32,7 +32,7 @@ public class HibernateBundle<C extends Configuration> implements ConfiguredBundl
     return defaults;
   }
 
-  private io.dropwizard.hibernate.HibernateBundle<C> delegate;
+  private final io.dropwizard.hibernate.HibernateBundle<C> delegate;
 
   private HibernateBundle(
       Set<String> packagesToScanForEntities,
@@ -138,7 +138,7 @@ public class HibernateBundle<C extends Configuration> implements ConfiguredBundl
   public static class Builder<T extends Configuration>
       implements InitialBuilder, ScanPackageBuilder<T>, FinalBuilder<T> {
 
-    private Set<String> packagesToScan = new LinkedHashSet<>();
+    private final Set<String> packagesToScan = new LinkedHashSet<>();
 
     private DatabaseConfigurationProvider<T> configurationProvider;
 
