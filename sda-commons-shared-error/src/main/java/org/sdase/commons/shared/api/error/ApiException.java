@@ -49,7 +49,7 @@ public class ApiException extends RuntimeException {
   public static class Builder implements TitleBuilder, HttpCodeBuilder, FinalBuilder {
     private int httpCode;
     private String title;
-    private List<ApiInvalidParam> apiInvalidParams = new ArrayList<>();
+    private final List<ApiInvalidParam> apiInvalidParams = new ArrayList<>();
     private Throwable cause = null;
 
     @Override
