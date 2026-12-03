@@ -118,7 +118,7 @@ class MessageListenerErrorIntervalTest {
   }
 
   @Test
-  void shouldIncreaseIntervalOnErrorAndResetOnSuccess() throws Exception {
+  void shouldIncreaseIntervalOnErrorAndResetOnSuccess() {
     try {
       when(consumerMock.poll(any()))
           .thenReturn(new ConsumerRecords<>(recordMock, Collections.emptyMap()));
@@ -132,14 +132,14 @@ class MessageListenerErrorIntervalTest {
           .processRecords(any(), eq(consumerMock));
       executorService.submit(messageListener);
 
-      // wait for at least three failing invocations
+      // Wait for a successful invocation after the five failures to reset the interval.
       await()
           .untilAsserted(
-              () ->
-                  verify(messageListenerStrategyMock, atLeast(4))
-                      .processRecords(any(), eq(consumerMock)));
-
-      assertThat(getPollPauseInterval()).isEqualTo(1L);
+              () -> {
+                verify(messageListenerStrategyMock, atLeast(6))
+                    .processRecords(any(), eq(consumerMock));
+                assertThat(getPollPauseInterval()).isEqualTo(1L);
+              });
       messageListener.stopConsumer();
     } finally {
       messageListener.stopConsumer();
