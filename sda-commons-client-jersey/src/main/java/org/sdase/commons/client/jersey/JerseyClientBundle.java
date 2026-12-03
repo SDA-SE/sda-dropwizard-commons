@@ -18,8 +18,8 @@ public class JerseyClientBundle<C extends Configuration> implements ConfiguredBu
 
   private boolean initialized;
 
-  private Function<C, String> consumerTokenProvider;
-  private OpenTelemetry openTelemetry;
+  private final Function<C, String> consumerTokenProvider;
+  private final OpenTelemetry openTelemetry;
 
   public static InitialBuilder<Configuration> builder() {
     return new Builder<>();
