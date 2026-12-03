@@ -2,6 +2,7 @@ package org.sdase.commons.server.prometheus;
 
 import static io.dropwizard.testing.ConfigOverride.randomPorts;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import io.dropwizard.core.Configuration;
 import io.dropwizard.testing.junit5.DropwizardAppExtension;
@@ -56,14 +57,20 @@ class PrometheusBundleTest {
     }
 
     // then
-    metrics = readMetrics();
-    count = extractSpecificMetric(metrics, "http_server_requests_seconds_count", "uri=\"/ping\"");
+    await()
+        .untilAsserted(
+            () -> {
+              String updatedMetrics = readMetrics();
+              String updatedCount =
+                  extractSpecificMetric(
+                      updatedMetrics, "http_server_requests_seconds_count", "uri=\"/ping\"");
 
-    double countValue = extractValue(count);
-    assertThat(countValue).isEqualTo(oldCountValue + 5);
+              double countValue = extractValue(updatedCount);
+              assertThat(countValue).isEqualTo(oldCountValue + 5);
 
-    // five requests summary
-    assertThat(metrics).contains("http_server_requests_seconds_count");
+              // five requests summary
+              assertThat(updatedMetrics).contains("http_server_requests_seconds_count");
+            });
   }
 
   @Test
@@ -75,23 +82,29 @@ class PrometheusBundleTest {
 
     DW.client().target(resourceUri).path("path").path("some-value").request().get(String.class);
 
-    // then
-    var metrics = readMetrics();
-    String counter =
-        extractSpecificMetric(
-            metrics, "http_server_requests_seconds_count", "uri=\"/path/{param}\"");
-    assertThat(counter).isNotNull();
-    double countValue = extractValue(counter);
-    assertThat(countValue).isEqualTo(1.0d);
-    String sum =
-        extractSpecificMetric(metrics, "http_server_requests_seconds_sum", "uri=\"/path/{param}\"");
-    double sumValue = extractValue(sum);
-    assertThat(sumValue).isPositive();
-    String max =
-        extractSpecificMetric(metrics, "http_server_requests_seconds_max", "uri=\"/path/{param}\"");
-    double maxValue = extractValue(max);
-    assertThat(maxValue).isPositive().isEqualTo(sumValue);
-    assertRequestQuantile(metrics, new double[] {0.25, 0.5, 0.75, 0.9, 0.95, 0.99});
+    // Request timing is recorded after the response is sent.
+    await()
+        .untilAsserted(
+            () -> {
+              var metrics = readMetrics();
+              String counter =
+                  extractSpecificMetric(
+                      metrics, "http_server_requests_seconds_count", "uri=\"/path/{param}\"");
+              assertThat(counter).isNotNull();
+              double countValue = extractValue(counter);
+              assertThat(countValue).isEqualTo(1.0d);
+              String sum =
+                  extractSpecificMetric(
+                      metrics, "http_server_requests_seconds_sum", "uri=\"/path/{param}\"");
+              double sumValue = extractValue(sum);
+              assertThat(sumValue).isPositive();
+              String max =
+                  extractSpecificMetric(
+                      metrics, "http_server_requests_seconds_max", "uri=\"/path/{param}\"");
+              double maxValue = extractValue(max);
+              assertThat(maxValue).isPositive().isEqualTo(sumValue);
+              assertRequestQuantile(metrics, new double[] {0.25, 0.5, 0.75, 0.9, 0.95, 0.99});
+            });
   }
 
   private void assertRequestQuantile(String metrics, double[] quantile) {
@@ -122,16 +135,20 @@ class PrometheusBundleTest {
   void shouldContainAllTags() {
     prepareResourceRequest().get(String.class);
 
-    String metrics = readMetrics();
-    // check all tags available
-    // http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/ping",} 1.0
-    assertThat(metrics)
-        .contains(
-            "exception=\"None\"",
-            "method=\"GET\"",
-            "outcome=\"SUCCESS\"",
-            "status=\"200\"",
-            "uri=\"/ping\"");
+    await()
+        .untilAsserted(
+            () -> {
+              String metrics = readMetrics();
+              // check all tags available
+              // http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/ping",} 1.0
+              assertThat(metrics)
+                  .contains(
+                      "exception=\"None\"",
+                      "method=\"GET\"",
+                      "outcome=\"SUCCESS\"",
+                      "status=\"200\"",
+                      "uri=\"/ping\"");
+            });
   }
 
   @Test
@@ -143,11 +160,15 @@ class PrometheusBundleTest {
         .request()
         .get(String.class);
 
-    String metrics = readMetrics();
+    await()
+        .untilAsserted(
+            () -> {
+              String metrics = readMetrics();
 
-    //
-    // http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/path/{param}",} 1.0
-    assertThat(metrics).contains("uri=\"/path/{param}\"");
+              //
+              // http_server_requests_seconds_count{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/path/{param}",} 1.0
+              assertThat(metrics).contains("uri=\"/path/{param}\"");
+            });
   }
 
   @Test
@@ -159,20 +180,28 @@ class PrometheusBundleTest {
         .request()
         .get(String.class);
 
-    String metrics = readMetrics();
+    await()
+        .untilAsserted(
+            () -> {
+              String metrics = readMetrics();
 
-    assertThat(metrics)
-        .contains(
-            "apache_http_client_request_duration_seconds{manager=\"HttpClient\",method=\"get\",name=\"myClient\",quantile=\"0.5\"}");
+              assertThat(metrics)
+                  .contains(
+                      "apache_http_client_request_duration_seconds{manager=\"HttpClient\",method=\"get\",name=\"myClient\",quantile=\"0.5\"}");
+            });
   }
 
   @Test
   void shouldProvideHealthChecksAsPrometheusMetrics() {
-    String healthChecks = readMetrics();
+    await()
+        .untilAsserted(
+            () -> {
+              String healthChecks = readMetrics();
 
-    assertThat(healthChecks)
-        .contains("healthcheck_status{name=\"anUnhealthyCheck\"} 0.0")
-        .contains("healthcheck_status{name=\"aHealthyCheck\"} 1.0");
+              assertThat(healthChecks)
+                  .contains("healthcheck_status{name=\"anUnhealthyCheck\"} 0.0")
+                  .contains("healthcheck_status{name=\"aHealthyCheck\"} 1.0");
+            });
   }
 
   @Test
@@ -283,19 +312,23 @@ class PrometheusBundleTest {
   void testDropwizardTimerAnnotationMetricsAvailableAndNotThrowingException() {
     prepareResourceRequest().get(String.class);
 
-    String metrics = readMetrics();
-    String count =
-        extractSpecificMetric(
-            metrics,
-            "org_sdase_commons_server_prometheus_test_PrometheusTestApplication_pingpongTimer_count",
-            null);
-    assertThat(extractValue(count)).isGreaterThanOrEqualTo(1);
-    String quantile =
-        extractSpecificMetric(
-            metrics,
-            "org_sdase_commons_server_prometheus_test_PrometheusTestApplication_pingpongTimer",
-            "quantile=\"0.5\"");
-    assertThat(quantile).isNotNull();
+    await()
+        .untilAsserted(
+            () -> {
+              String metrics = readMetrics();
+              String count =
+                  extractSpecificMetric(
+                      metrics,
+                      "org_sdase_commons_server_prometheus_test_PrometheusTestApplication_pingpongTimer_count",
+                      null);
+              assertThat(extractValue(count)).isGreaterThanOrEqualTo(1);
+              String quantile =
+                  extractSpecificMetric(
+                      metrics,
+                      "org_sdase_commons_server_prometheus_test_PrometheusTestApplication_pingpongTimer",
+                      "quantile=\"0.5\"");
+              assertThat(quantile).isNotNull();
+            });
   }
 
   private Invocation.Builder prepareResourceRequest() {

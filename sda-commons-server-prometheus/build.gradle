@@ -15,6 +15,7 @@ dependencies {
 
   testImplementation project(':sda-commons-server-testing')
   testImplementation project(':sda-commons-client-jersey')
+  testImplementation 'org.awaitility:awaitility'
 
   test {
     // running one test at time, to avoid problems with concurrency
