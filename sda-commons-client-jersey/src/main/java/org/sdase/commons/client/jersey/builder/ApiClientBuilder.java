@@ -12,9 +12,9 @@ import org.glassfish.jersey.client.proxy.WebResourceFactory;
  */
 public class ApiClientBuilder<A> {
 
-  private Class<A> apiClass;
+  private final Class<A> apiClass;
 
-  private Client client;
+  private final Client client;
 
   ApiClientBuilder(Class<A> apiClass, Client client) {
     this.apiClass = apiClass;
