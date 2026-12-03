@@ -19,7 +19,7 @@ public class WrappedNoSerializationErrorDeserializer<T> implements Deserializer<
   private static final Logger LOGGER =
       LoggerFactory.getLogger(WrappedNoSerializationErrorDeserializer.class);
 
-  private Deserializer<T> wrappedDeserializer;
+  private final Deserializer<T> wrappedDeserializer;
 
   public WrappedNoSerializationErrorDeserializer(Deserializer<T> deserializer) {
     this.wrappedDeserializer = deserializer;

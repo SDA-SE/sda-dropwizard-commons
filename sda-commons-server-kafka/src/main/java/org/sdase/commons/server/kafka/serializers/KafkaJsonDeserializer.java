@@ -7,8 +7,8 @@ import org.apache.kafka.common.serialization.Deserializer;
 
 public class KafkaJsonDeserializer<T> implements Deserializer<T> {
 
-  private ObjectMapper objectMapper;
-  private Class<T> clazz;
+  private final ObjectMapper objectMapper;
+  private final Class<T> clazz;
 
   public KafkaJsonDeserializer(ObjectMapper objectMapper, Class<T> clazz) {
     this.objectMapper = objectMapper;

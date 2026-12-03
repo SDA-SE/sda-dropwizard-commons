@@ -71,7 +71,7 @@ public class ConsumerConfig {
 
     private String group = "default";
     private String clientId;
-    private Map<String, String> config = new HashMap<>();
+    private final Map<String, String> config = new HashMap<>();
 
     @Override
     public ConsumerConfigBuilder addConfig(String key, String value) {

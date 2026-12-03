@@ -49,7 +49,7 @@ public class ProducerConfig {
   public static class Builder implements ProducerConfigBuilder {
 
     private String clientId;
-    private Map<String, String> config = new HashMap<>();
+    private final Map<String, String> config = new HashMap<>();
 
     @Override
     public ProducerConfigBuilder addConfig(String key, String value) {
