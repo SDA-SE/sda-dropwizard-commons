@@ -3,4 +3,5 @@ dependencies {
   api project(':sda-commons-shared-tracing')
 
   testImplementation project(':sda-commons-server-testing')
+  testImplementation 'org.awaitility:awaitility'
 }
