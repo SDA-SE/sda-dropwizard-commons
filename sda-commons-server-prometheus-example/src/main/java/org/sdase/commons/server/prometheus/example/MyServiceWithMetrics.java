@@ -17,21 +17,21 @@ public class MyServiceWithMetrics {
   // recorded value as suffix. Usually durations are tracked in seconds. Fractional seconds can be
   // tracked as
   // double value.
-  private Histogram someOperationDurationTracker =
+  private final Histogram someOperationDurationTracker =
       Histogram.builder()
           .name("some_operation_execution_duration_seconds")
           .help("Tracks duration of some operation.")
           .register();
 
   // Create a Counter to count events.
-  private Counter someOperationSuccessCounter =
+  private final Counter someOperationSuccessCounter =
       Counter.builder()
           .name("some_operation_success_counter_total")
           .help("Counts successes occurred when some operation is invoked.")
           .register();
 
   // Create a Counter to count events.
-  private Counter someOperationErrorCounter =
+  private final Counter someOperationErrorCounter =
       Counter.builder()
           .name("some_operation_error_counter_total")
           .help("Counts errors occurred when some operation is invoked.")
@@ -40,13 +40,13 @@ public class MyServiceWithMetrics {
   // Create a Gauge to track the most recent value of a metric. The name of a gauge metric should
   // use the unit of the
   // recorded value as suffix.
-  private Gauge someOperationCurrentValueGauge =
+  private final Gauge someOperationCurrentValueGauge =
       Gauge.builder()
           .name("some_operation_temperature_celsius")
           .help("Tracks the temperature recorded within the operation.")
           .register();
 
-  private Random random = new Random();
+  private final Random random = new Random();
 
   public void doSomeOperationWithTrackedDuration() {
 
