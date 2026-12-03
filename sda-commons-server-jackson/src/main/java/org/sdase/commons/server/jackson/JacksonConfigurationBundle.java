@@ -46,7 +46,7 @@ public class JacksonConfigurationBundle implements ConfiguredBundle<Configuratio
 
   private final boolean disableFieldFilter;
 
-  private ObjectMapperConfigurationUtil.Builder objectMapperBuilder;
+  private final ObjectMapperConfigurationUtil.Builder objectMapperBuilder;
 
   public static Builder builder() {
     return new Builder();
@@ -135,7 +135,7 @@ public class JacksonConfigurationBundle implements ConfiguredBundle<Configuratio
 
     private boolean disableFieldFilter = false;
 
-    private ObjectMapperConfigurationUtil.Builder objectMapperBuilder =
+    private final ObjectMapperConfigurationUtil.Builder objectMapperBuilder =
         ObjectMapperConfigurationUtil.configureMapper();
 
     private Builder() {}
