@@ -3,6 +3,7 @@ package org.sdase.commons.server.healthcheck;
 import static io.dropwizard.testing.ConfigOverride.randomPorts;
 import static jakarta.servlet.http.HttpServletResponse.SC_OK;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import com.codahale.metrics.health.HealthCheck;
 import io.dropwizard.core.Configuration;
@@ -77,8 +78,12 @@ class HealthCheckIT {
           .doesNotContain(HealthApplication.DUMMY_EXTERNAL)
           .contains(HealthApplication.DUMMY_INTERNAL);
 
-      String logs = String.join("\n", stdOut.capturedLines());
-      assertThat(logs).contains("Internal healthcheck failed: " + HealthApplication.DUMMY_INTERNAL);
+      await()
+          .untilAsserted(
+              () ->
+                  assertThat(String.join("\n", stdOut.capturedLines()))
+                      .contains(
+                          "Internal healthcheck failed: " + HealthApplication.DUMMY_INTERNAL));
     }
   }
 
