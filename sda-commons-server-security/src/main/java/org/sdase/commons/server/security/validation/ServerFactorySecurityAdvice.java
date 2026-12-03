@@ -35,7 +35,7 @@ public class ServerFactorySecurityAdvice {
               "PATCH",
               HttpMethod.DELETE));
 
-  private AbstractServerFactory abstractServerFactory;
+  private final AbstractServerFactory abstractServerFactory;
 
   public ServerFactorySecurityAdvice(ServerFactory serverFactory) {
     abstractServerFactory =

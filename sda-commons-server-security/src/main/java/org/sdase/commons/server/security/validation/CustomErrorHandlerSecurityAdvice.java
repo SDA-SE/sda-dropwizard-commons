@@ -30,8 +30,8 @@ public class CustomErrorHandlerSecurityAdvice {
   private static final String JACKSON_CONFIGURATION_BUNDLE_CLASS = "JacksonConfigurationBundle";
   private static final String JACKSON_CONFIGURATION_BUNDLE_FQN =
       "org.sdase.commons.server.jackson." + JACKSON_CONFIGURATION_BUNDLE_CLASS;
-  private Bootstrap<?> bootstrap;
-  private AbstractServerFactory abstractServerFactory;
+  private final Bootstrap<?> bootstrap;
+  private final AbstractServerFactory abstractServerFactory;
 
   public CustomErrorHandlerSecurityAdvice(ServerFactory serverFactory, Bootstrap<?> bootstrap) {
     this.bootstrap = bootstrap;

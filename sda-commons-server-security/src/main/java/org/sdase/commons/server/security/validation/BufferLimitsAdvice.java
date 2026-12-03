@@ -37,9 +37,9 @@ public class BufferLimitsAdvice {
     private static final DataSize MAX_BUFFER_POOL_SIZE = DataSize.kibibytes(64);
   }
 
-  private List<ConnectorFactory> connectorFactories;
+  private final List<ConnectorFactory> connectorFactories;
 
-  private boolean onlyLogOnViolation;
+  private final boolean onlyLogOnViolation;
 
   public BufferLimitsAdvice(ServerFactory serverFactory, boolean onlyLogOnViolation) {
     this.onlyLogOnViolation = onlyLogOnViolation;
