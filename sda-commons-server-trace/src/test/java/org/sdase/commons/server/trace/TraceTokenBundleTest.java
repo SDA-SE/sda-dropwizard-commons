@@ -2,6 +2,7 @@ package org.sdase.commons.server.trace;
 
 import static jakarta.ws.rs.core.MediaType.APPLICATION_JSON;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import io.dropwizard.core.Configuration;
 import io.dropwizard.testing.ConfigOverride;
@@ -64,15 +65,19 @@ class TraceTokenBundleTest {
 
       assertThat(response.getStatus()).isEqualTo(200);
 
-      var traceToken =
-          Arrays.stream(out.capturedLines())
-              .filter(l -> l.matches(expectedLogPattern))
-              .map(l -> l.replaceAll(expectedLogPattern, "$1"))
-              .findFirst()
-              .orElse(null);
+      String responseBody = response.readEntity(String.class).trim();
+      await()
+          .untilAsserted(
+              () -> {
+                var traceToken =
+                    Arrays.stream(out.capturedLines())
+                        .filter(l -> l.matches(expectedLogPattern))
+                        .map(l -> l.replaceAll(expectedLogPattern, "$1"))
+                        .findFirst()
+                        .orElse(null);
 
-      assertThat(response.readEntity(String.class).trim())
-          .isEqualTo("Trace-Token: %s".formatted(traceToken));
+                assertThat(responseBody).isEqualTo("Trace-Token: %s".formatted(traceToken));
+              });
     }
   }
 }
