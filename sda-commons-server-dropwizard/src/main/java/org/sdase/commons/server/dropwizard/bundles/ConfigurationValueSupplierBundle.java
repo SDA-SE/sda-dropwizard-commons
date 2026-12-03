@@ -31,10 +31,10 @@ public class ConfigurationValueSupplierBundle<C extends Configuration, R>
     implements ConfiguredBundle<C> {
 
   private C configuration;
-  private Function<C, R> configurationAccessor;
+  private final Function<C, R> configurationAccessor;
   private boolean initialized;
 
-  private List<Predicate<R>> validations = new ArrayList<>();
+  private final List<Predicate<R>> validations = new ArrayList<>();
 
   private ConfigurationValueSupplierBundle(
       Function<C, R> configurationAccessor, List<Predicate<R>> validations) {
@@ -131,7 +131,7 @@ public class ConfigurationValueSupplierBundle<C extends Configuration, R>
       implements InitialBuilder, FinalBuilder<C, R> {
 
     private Function<C, R> configurationAccessor;
-    private List<Predicate<R>> validations = new ArrayList<>();
+    private final List<Predicate<R>> validations = new ArrayList<>();
 
     private Builder() {}
 
