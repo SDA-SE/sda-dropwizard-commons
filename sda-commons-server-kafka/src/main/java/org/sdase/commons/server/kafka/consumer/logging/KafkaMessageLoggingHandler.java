@@ -114,13 +114,8 @@ public class KafkaMessageLoggingHandler<K, V> implements MessageHandler<K, V> {
       if (!LOGGER.isInfoEnabled()) {
         return;
       }
-      Map<String, String> outcome =
-          Map.of(
-              "successType",
-              errorType == null ? "OK" : "ERROR",
-              "errorType",
-              Objects.toString(errorType, ""));
-      fields.putAll(outcome);
+      fields.put("successType", errorType == null ? "OK" : "ERROR");
+      fields.put("errorType", Objects.toString(errorType, ""));
       putContext(fields, previous);
       LOGGER.info("Kafka message processed: {}", KafkaMessageLogMetadata.of(fields));
     } catch (RuntimeException failure) {
