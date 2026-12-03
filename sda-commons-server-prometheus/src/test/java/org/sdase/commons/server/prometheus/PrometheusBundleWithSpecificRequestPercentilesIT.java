@@ -3,10 +3,10 @@ package org.sdase.commons.server.prometheus;
 import static io.dropwizard.testing.ConfigOverride.randomPorts;
 import static io.dropwizard.testing.ResourceHelpers.resourceFilePath;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.awaitility.Awaitility.await;
 
 import io.dropwizard.testing.junit5.DropwizardAppExtension;
 import jakarta.ws.rs.core.Response;
-import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.stream.Stream;
@@ -41,7 +41,7 @@ class PrometheusBundleWithSpecificRequestPercentilesIT {
   }
 
   @Test
-  void shouldTrackRequestsAndAddQuantile() throws IOException {
+  void shouldTrackRequestsAndAddQuantile() {
     // check for
     // http_server_requests_seconds{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/path/{param}",quantile="0.4",} 32.21225472
     // http_server_requests_seconds{exception="None",method="GET",outcome="SUCCESS",status="200",uri="/path/{param}",quantile="0.7",} 32.21225472
@@ -51,24 +51,30 @@ class PrometheusBundleWithSpecificRequestPercentilesIT {
 
     DW.client().target(resourceUri).path("path").path("some-value").request().get(String.class);
 
-    // then
-    var metrics = readMetrics();
-    String counter =
-        extractSpecificMetric(
-            metrics, "http_server_requests_seconds_count", "uri=\"/path/{param}\"");
-    assertThat(counter).isNotNull();
-    Files.writeString(Path.of("test_metrics.txt"), metrics);
-    double countValue = extractValue(counter);
-    assertThat(countValue).isEqualTo(1.0d);
-    String sum =
-        extractSpecificMetric(metrics, "http_server_requests_seconds_sum", "uri=\"/path/{param}\"");
-    double sumValue = extractValue(sum);
-    assertThat(sumValue).isPositive();
-    String max =
-        extractSpecificMetric(metrics, "http_server_requests_seconds_max", "uri=\"/path/{param}\"");
-    double maxValue = extractValue(max);
-    assertThat(maxValue).isPositive().isEqualTo(sumValue);
-    assertRequestQuantile(metrics, new double[] {0.4, 0.7});
+    // Request timing is recorded after the response is sent.
+    await()
+        .untilAsserted(
+            () -> {
+              var metrics = readMetrics();
+              String counter =
+                  extractSpecificMetric(
+                      metrics, "http_server_requests_seconds_count", "uri=\"/path/{param}\"");
+              assertThat(counter).isNotNull();
+              Files.writeString(Path.of("test_metrics.txt"), metrics);
+              double countValue = extractValue(counter);
+              assertThat(countValue).isEqualTo(1.0d);
+              String sum =
+                  extractSpecificMetric(
+                      metrics, "http_server_requests_seconds_sum", "uri=\"/path/{param}\"");
+              double sumValue = extractValue(sum);
+              assertThat(sumValue).isPositive();
+              String max =
+                  extractSpecificMetric(
+                      metrics, "http_server_requests_seconds_max", "uri=\"/path/{param}\"");
+              double maxValue = extractValue(max);
+              assertThat(maxValue).isPositive().isEqualTo(sumValue);
+              assertRequestQuantile(metrics, new double[] {0.4, 0.7});
+            });
   }
 
   private void assertRequestQuantile(String metrics, double[] quantile) {
