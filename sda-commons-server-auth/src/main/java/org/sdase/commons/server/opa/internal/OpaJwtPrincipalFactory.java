@@ -9,7 +9,7 @@ import org.sdase.commons.server.opa.OpaJwtPrincipal;
 /** A factory that is able to provide the {@link OpaJwtPrincipal} in the request context. */
 public class OpaJwtPrincipalFactory implements Factory<OpaJwtPrincipal> {
 
-  private SecurityContext securityContext;
+  private final SecurityContext securityContext;
 
   @Inject
   public OpaJwtPrincipalFactory(SecurityContext securityContext) {

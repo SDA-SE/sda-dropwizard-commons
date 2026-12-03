@@ -12,8 +12,8 @@ public class KeyLoaderScheduler {
   private static final int DEFAULT_PERIOD = 5;
   private static final TimeUnit DEFAULT_TIMEUNIT = TimeUnit.MINUTES;
 
-  private ScheduledExecutorService reloadKeysExecutorService;
-  private PublicKeyLoader keyLoader;
+  private final ScheduledExecutorService reloadKeysExecutorService;
+  private final PublicKeyLoader keyLoader;
 
   private KeyLoaderScheduler(
       PublicKeyLoader keyLoader, ScheduledExecutorService reloadKeysExecutorService) {
