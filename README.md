@@ -1,5 +1,5 @@
 [![Latest Release](https://img.shields.io/github/v/release/sda-se/sda-dropwizard-commons?label=latest)](https://github.com/SDA-SE/sda-dropwizard-commons/releases/latest)
-[![Maven Central](https://maven-badges.herokuapp.com/maven-central/org.sdase.commons/sda-commons-starter/badge.svg)](https://search.maven.org/search?q=org.sdase.commons)
+[![Maven Central](https://img.shields.io/maven-central/v/org.sdase.commons/sda-commons-starter)](https://central.sonatype.com/search?q=org.sdase.commons)
 [![javadoc](https://javadoc.io/badge2/org.sdase.commons/sda-commons-bom/javadoc.svg)](https://javadoc.io/doc/org.sdase.commons/)
 [![Java CI](https://github.com/SDA-SE/sda-dropwizard-commons/workflows/Java%20CI/badge.svg)](https://github.com/SDA-SE/sda-dropwizard-commons/actions?query=branch%3Amain+workflow%3A%22Java+CI%22)
 [![Publish Release to Maven Central](https://github.com/SDA-SE/sda-dropwizard-commons/workflows/Publish%20Release%20to%20Maven%20Central/badge.svg)](https://github.com/SDA-SE/sda-dropwizard-commons/actions?query=workflow%3A%22Publish+Release+to+Maven+Central%22)
