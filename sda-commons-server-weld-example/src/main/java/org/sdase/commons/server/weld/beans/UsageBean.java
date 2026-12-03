@@ -4,7 +4,7 @@ import jakarta.inject.Inject;
 
 public class UsageBean {
 
-  private SimpleBean simpleBean;
+  private final SimpleBean simpleBean;
 
   @Inject
   public UsageBean(SimpleBean simpleBean) {
