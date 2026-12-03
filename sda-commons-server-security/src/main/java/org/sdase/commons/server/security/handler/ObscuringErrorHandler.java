@@ -28,7 +28,7 @@ import org.sdase.commons.shared.api.error.ApiError;
  */
 public class ObscuringErrorHandler extends ErrorHandler {
 
-  private ObjectMapper objectMapper;
+  private final ObjectMapper objectMapper;
 
   public ObscuringErrorHandler(ObjectMapper objectMapper) {
     this.objectMapper = objectMapper;

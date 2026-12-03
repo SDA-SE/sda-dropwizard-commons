@@ -24,7 +24,7 @@ public class HttpConnectorSecurityAdvice {
 
   private static final Logger LOG = LoggerFactory.getLogger(HttpConnectorSecurityAdvice.class);
 
-  private List<ConnectorFactory> connectorFactories;
+  private final List<ConnectorFactory> connectorFactories;
 
   public HttpConnectorSecurityAdvice(ServerFactory serverFactory) {
     this.connectorFactories = ServerFactoryUtil.extractConnectorFactories(serverFactory);
