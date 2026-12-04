@@ -32,6 +32,20 @@ The above will scan resources in the package of the application class.
 Customize the OpenAPI definition with the [`OpenAPIDefinition`](https://github.com/swagger-api/swagger-core/wiki/Swagger-2.X---Annotations#OpenAPIDefinition)
 on a class in the registered package or use [a configuration file](https://github.com/swagger-api/swagger-core/wiki/Swagger-2.X---Integration-and-Configuration#configuration-file).
 
+To document `fields` for responses annotated with `@EnableFieldFilter`, enable it when
+generating OpenAPI:
+
+```java
+OpenApiBundle.builder()
+    .withFieldFilterDocumentation()
+    .addResourcePackageClass(Api.class)
+    .build();
+```
+
+Use this only when the service enables field filtering in `JacksonConfigurationBundle`.
+Filtered responses may omit properties declared in the response schema.
+If a parameter reference cannot be resolved, document `fields` explicitly.
+
 ### Documentation Location
  
 The OpenAPI documentation base path is dependent on DropWizard's [server.rootPath](https://www.dropwizard.io/en/release-2.0.x/manual/configuration.html):
