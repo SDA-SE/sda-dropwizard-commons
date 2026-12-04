@@ -69,14 +69,21 @@ public final class OpenApiBundle implements ConfiguredBundle<Configuration> {
 
   private final Set<String> resourcePackages;
   private final OpenAPI existingOpenAPI;
+  private final boolean fieldFilterDocumentation;
 
   public static InitialBuilder builder() {
     return new Builder();
   }
 
   public OpenApiBundle(Set<String> resourcePackages, OpenAPI existingOpenAPI) {
+    this(resourcePackages, existingOpenAPI, false);
+  }
+
+  private OpenApiBundle(
+      Set<String> resourcePackages, OpenAPI existingOpenAPI, boolean fieldFilterDocumentation) {
     this.resourcePackages = resourcePackages;
     this.existingOpenAPI = existingOpenAPI;
+    this.fieldFilterDocumentation = fieldFilterDocumentation;
   }
 
   @Override
@@ -155,6 +162,10 @@ public final class OpenApiBundle implements ConfiguredBundle<Configuration> {
             .sortOutput(true)
             .filterClass(OpenAPISpecFilterSet.class.getName());
 
+    if (fieldFilterDocumentation) {
+      openApiConfiguration.readerClass(FieldFilterOpenApiReader.class.getName());
+    }
+
     ContextIdOpenApiResource result = new ContextIdOpenApiResource();
     result.contextId(OPENAPI_CONTEXT_ID_PREFIX + instanceId);
     result.openApiConfiguration(openApiConfiguration);
@@ -222,6 +233,15 @@ public final class OpenApiBundle implements ConfiguredBundle<Configuration> {
   }
 
   public interface InitialBuilder {
+
+    /**
+     * Documents the {@code fields} query parameter for filterable response types.
+     *
+     * @return the builder
+     */
+    default FinalBuilder withFieldFilterDocumentation() {
+      throw new UnsupportedOperationException("Field filter documentation is not supported");
+    }
 
     /**
      * Use an existing OpenAPI 3 specification as base for the generation.
@@ -292,6 +312,7 @@ public final class OpenApiBundle implements ConfiguredBundle<Configuration> {
     private final Set<String> resourcePackages;
 
     private OpenAPI existingOpenAPI;
+    private boolean fieldFilterDocumentation;
 
     Builder() {
       resourcePackages = new LinkedHashSet<>();
@@ -314,6 +335,21 @@ public final class OpenApiBundle implements ConfiguredBundle<Configuration> {
     }
 
     @Override
+    public Builder withFieldFilterDocumentation() {
+      try {
+        Class.forName(
+            "org.sdase.commons.server.jackson.EnableFieldFilter",
+            false,
+            OpenApiBundle.class.getClassLoader());
+      } catch (ClassNotFoundException e) {
+        throw new IllegalStateException(
+            "Field filter documentation requires sda-commons-server-jackson", e);
+      }
+      fieldFilterDocumentation = true;
+      return this;
+    }
+
+    @Override
     public Builder withExistingOpenAPI(String openApiJsonOrYaml) {
       OpenAPIV3Parser openAPIV3Parser = new OpenAPIV3Parser();
       existingOpenAPI = openAPIV3Parser.readContents(openApiJsonOrYaml).getOpenAPI().servers(null);
@@ -322,7 +358,7 @@ public final class OpenApiBundle implements ConfiguredBundle<Configuration> {
 
     @Override
     public OpenApiBundle build() {
-      return new OpenApiBundle(resourcePackages, existingOpenAPI);
+      return new OpenApiBundle(resourcePackages, existingOpenAPI, fieldFilterDocumentation);
     }
 
     private String getResourcePackage(Class<?> resourcePackageClass) {

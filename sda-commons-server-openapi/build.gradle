@@ -2,6 +2,8 @@ dependencies {
   api project(':sda-commons-server-dropwizard')
   api project(':sda-commons-shared-yaml')
 
+  compileOnly project(':sda-commons-server-jackson')
+
   api 'io.swagger.core.v3:swagger-jaxrs2-jakarta'
   api 'com.fasterxml.jackson.jakarta.rs:jackson-jakarta-rs-json-provider'
   api 'io.swagger.core.v3:swagger-jaxrs2-servlet-initializer-v2-jakarta'
@@ -40,6 +42,7 @@ dependencies {
   api 'jakarta.xml.bind:jakarta.xml.bind-api'
 
   testImplementation project(':sda-commons-server-testing')
+  testImplementation project(':sda-commons-server-jackson')
   testImplementation 'net.javacrumbs.json-unit:json-unit-assertj'
 }
 
