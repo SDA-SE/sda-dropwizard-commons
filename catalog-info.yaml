@@ -4,7 +4,6 @@ metadata:
   name: sda-dropwizard-commons
   title: SDA Dropwizard Commons
   annotations:
-    sda.se/federation-scopes: public
     backstage.io/techdocs-ref: dir:.
   description: |
     The [sda-dropwizard-commons](https://github.com/SDA-SE/sda-dropwizard-commons) library
