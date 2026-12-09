@@ -55,7 +55,7 @@ ext {
   //
   flywayVersion = '13.13.0'
   //
-  jettyVersion = "12.1.15"
+  jettyVersion = "12.1.16"
   //
   dropwizardVersion = '5.0.2'
 }
