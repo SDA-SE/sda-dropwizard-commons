@@ -2096,6 +2096,19 @@ This package produces <a href="https://swagger.io/docs/specification/basic-struc
 <p>The above will scan resources in the package of the application class.
 Customize the OpenAPI definition with the <a href="https://github.com/swagger-api/swagger-core/wiki/Swagger-2.X---Annotations#OpenAPIDefinition"><code>OpenAPIDefinition</code></a>
 on a class in the registered package or use <a href="https://github.com/swagger-api/swagger-core/wiki/Swagger-2.X---Integration-and-Configuration#configuration-file">a configuration file</a>.</p>
+<p>To document <code>fields</code> for responses annotated with <code>@EnableFieldFilter</code>, enable it when
+generating OpenAPI:</p>
+<div class="language-java highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="n">OpenApiBundle</span><span class="p">.</span><span class="na">builder</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">withFieldFilterDocumentation</span><span class="p">()</span>
+<span class="w">    </span><span class="p">.</span><span class="na">addResourcePackageClass</span><span class="p">(</span><span class="n">Api</span><span class="p">.</span><span class="na">class</span><span class="p">)</span>
+<span class="w">    </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</code></pre></div></td></tr></table></div>
+<p>Use this only when the service enables field filtering in <code>JacksonConfigurationBundle</code>.
+Filtered responses may omit properties declared in the response schema.
+If a parameter reference cannot be resolved, document <code>fields</code> explicitly.</p>
 <h3 id="documentation-location">Documentation Location<a class="headerlink" href="#documentation-location" title="Permanent link">&para;</a></h3>
 <p>The OpenAPI documentation base path is dependent on DropWizard's <a href="https://www.dropwizard.io/en/release-2.0.x/manual/configuration.html">server.rootPath</a>:</p>
 <ul>
