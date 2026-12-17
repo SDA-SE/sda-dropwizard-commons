@@ -9,7 +9,7 @@ javaPlatform {
 ext {
   antlr4Version = '4.13.2'
   //
-  apacheHttpClient5Version = '5.6.5'
+  apacheHttpClient5Version = '5.6.6'
   //
   apacheHttpCore5Version = '5.5'
   //
