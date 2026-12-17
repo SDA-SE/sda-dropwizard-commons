@@ -51,7 +51,7 @@ ext {
   //
   victoolsVersion = '5.0.0'
   //
-  flywayVersion = '13.13.0'
+  flywayVersion = '13.14.0'
   //
   jettyVersion = "12.1.16"
   //
