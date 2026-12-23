@@ -23,7 +23,7 @@ ext {
   //
   jacksonVersion = '2.23.0'
   //
-  jackson3Version = '3.3.0'
+  jackson3Version = '3.3.1'
   //
   jsonUnitVersion = '6.4.1'
   //
