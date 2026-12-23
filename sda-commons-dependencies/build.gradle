@@ -21,7 +21,7 @@ ext {
   //
   weldVersion = '6.0.4.Final'
   //
-  jacksonVersion = '2.23.0'
+  jacksonVersion = '2.23.1'
   //
   jackson3Version = '3.3.0'
   //
