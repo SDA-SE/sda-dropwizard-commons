@@ -15,7 +15,7 @@ ext {
   //
   prometheusVersion = '1.10.0'
   //
-  micrometerVersion = '1.18.0'
+  micrometerVersion = '1.18.1'
   //
   swaggerCoreV3Version = '2.2.56'
   //
